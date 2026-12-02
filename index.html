@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
@@ -138,85 +137,47 @@ html
     .balloon-shape {
       border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
     }
-
-    /* Scrollbar customizada para o chat */
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: rgba(4, 11, 26, 0.6);
-      border-radius: 999px;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.55);
-      border-radius: 999px;
-    }
   </style>
 </head>
 <body class="font-sans bg-party-grid text-white antialiased selection:bg-cyan-400 selection:text-royal-950">
 
-  <!-- PAINEL DE ENTRADA RÁPIDA SEM SENHA (IDENTIFICAÇÃO ANTES DE ENTRAR) -->
+  <!-- PAINEL DE ENTRADA RÁPIDA: SOU O JOSÉ MIGUEL / SOU O JOÃO AUGUSTO -->
   <div id="entry-gate-modal" class="fixed inset-0 z-50 bg-[#040B1A]/95 backdrop-blur-md p-4 flex items-center justify-center overflow-y-auto">
-    <div class="glass-blue rounded-[2rem] p-6 sm:p-8 max-w-xl w-full border-2 border-cyan-400/45 shadow-2xl my-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-8 max-w-lg w-full border-2 border-cyan-400/45 shadow-2xl my-auto">
       <div class="text-center space-y-2 mb-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
           <span>🤟</span>
-          <span>Entrada Rápida • Sem Senha</span>
+          <span>Homenagem Especial • 11 Anos</span>
         </div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-          Quem está entrando na homenagem de <span class="text-cyan-300">11 Anos</span>? 🎂
+          Quem está entrando na homenagem de <span class="text-cyan-300">João Augusto</span>? 🎂
         </h2>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          Escolha sua identidade antes de entrar. Se você escolher <strong>José Miguel</strong> ou <strong>João Augusto</strong>, o jogo e o chat já assumem seu lugar automaticamente!
+          Escolha uma opção para entrar e conferir a homenagem completa!
         </p>
       </div>
 
-      <!-- 3 Botões Diretos de Identidade -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+      <!-- 2 Botões Diretos de Identidade -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button
           type="button"
-          onclick="entrarComPerfil('primo')"
-          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-amber-400/15 border-2 border-amber-400/45 hover:border-goldparty text-center transition active:scale-95 flex flex-col items-center gap-1.5"
+          onclick="entrarNaHomenagem('jose')"
+          class="group rounded-2xl p-5 bg-[#040B1A] hover:bg-amber-400/15 border-2 border-amber-400/45 hover:border-goldparty text-center transition active:scale-95 flex flex-col items-center gap-2"
         >
-          <span class="text-3xl group-hover:scale-110 transition">🤟</span>
-          <span class="font-display font-bold text-base text-goldparty">Sou José Miguel</span>
-          <span class="text-[11px] text-slate-300 leading-tight">Primo • Sinais em Libras</span>
+          <span class="text-4xl group-hover:scale-110 transition">🤟</span>
+          <span class="font-display font-bold text-lg text-goldparty">Sou o José Miguel</span>
+          <span class="text-xs text-slate-300 leading-tight">Primo • Sinais em Libras</span>
         </button>
 
         <button
           type="button"
-          onclick="entrarComPerfil('aniversariante')"
-          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-cyan-400/15 border-2 border-cyan-400/45 hover:border-cyan-300 text-center transition active:scale-95 flex flex-col items-center gap-1.5"
+          onclick="entrarNaHomenagem('joao')"
+          class="group rounded-2xl p-5 bg-[#040B1A] hover:bg-cyan-400/15 border-2 border-cyan-400/45 hover:border-cyan-300 text-center transition active:scale-95 flex flex-col items-center gap-2"
         >
-          <span class="text-3xl group-hover:scale-110 transition">🎂</span>
-          <span class="font-display font-bold text-base text-cyan-300">Sou João Augusto</span>
-          <span class="text-[11px] text-slate-300 leading-tight">Aniversariante • 11 Anos</span>
+          <span class="text-4xl group-hover:scale-110 transition">🎂</span>
+          <span class="font-display font-bold text-lg text-cyan-300">Sou o João Augusto</span>
+          <span class="text-xs text-slate-300 leading-tight">Aniversariante • 11 Anos</span>
         </button>
-
-        <button
-          type="button"
-          onclick="entrarComPerfil('visitante')"
-          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-blue-500/20 border-2 border-blue-400/40 hover:border-blue-300 text-center transition active:scale-95 flex flex-col items-center gap-1.5"
-        >
-          <span class="text-3xl group-hover:scale-110 transition">👀</span>
-          <span class="font-display font-bold text-base text-white">Sou Visitante</span>
-          <span class="text-[11px] text-slate-300 leading-tight">Chat &amp; Vez Livre</span>
-        </button>
-      </div>
-
-      <!-- Código da Sala na Entrada -->
-      <div class="rounded-2xl bg-[#040B1A]/90 border border-blue-400/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <span class="text-slate-300 font-semibold">
-          🏠 Sala da Família (use o mesmo código nos dois celulares):
-        </span>
-        <input
-          id="entry-room-input"
-          type="text"
-          maxlength="24"
-          value="joao11-jose9"
-          oninput="sincronizarInputSala(this.value)"
-          class="w-full sm:w-36 px-3 py-1.5 rounded-xl bg-[#0A1F44] border border-cyan-400/40 text-goldparty font-bold focus:outline-none focus:border-goldparty"
-        />
       </div>
     </div>
   </div>
@@ -235,7 +196,7 @@ html
           <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white block leading-tight">
             JOÃO AUGUSTO • <span class="text-goldparty">11 ANOS</span>
           </span>
-          <span class="text-[11px] text-cyan-300 font-semibold block">
+          <span id="header-welcome-sub" class="text-[11px] text-cyan-300 font-semibold block">
             Homenagem de José Miguel em Libras 💙
           </span>
         </div>
@@ -244,8 +205,8 @@ html
       <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
         <a href="#libras-guia" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🤟 Sinais em Libras</a>
         <a href="#momentos-verticais" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">📸 Nossas Memórias</a>
-        <a href="#bolo-interativo" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🎂 Apagar Velinha</a>
-        <a href="#arena-primos" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-bold shadow-md hover:brightness-110 transition">🎮 Arena &amp; Chat</a>
+        <a href="#galeria-desfile" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">➡️ Galeria</a>
+        <a href="#bolo-interativo" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-bold shadow-md hover:brightness-110 transition">🎂 Apagar Velinha</a>
       </div>
 
       <button type="button" onclick="dispararConfetes(110)" class="px-3.5 py-2 rounded-full bg-goldparty text-royal-950 font-display font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
@@ -281,7 +242,7 @@ html
         </h1>
 
         <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-          Hoje o dia é todo seu, primo! Eu, <strong class="text-cyan-300">José Miguel</strong>, preparei essa página azul especial com sinais em <strong class="text-cyan-300">Libras</strong>, nossas melhores fotos e uma arena no final pra gente jogar <strong class="text-goldparty">Jogo da Velha ao vivo</strong> e conversar!
+          Hoje o dia é todo seu, primo! Eu, <strong class="text-cyan-300">José Miguel</strong>, preparei essa homenagem azul especial com sinais em <strong class="text-cyan-300">Libras</strong>, nossas melhores lembranças e um bolo interativo pra você soprar a velinha dos seus <strong class="text-goldparty">11 anos</strong>!
         </p>
 
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
@@ -289,9 +250,9 @@ html
             <span>🕯️</span>
             <span>Assoprar a Velinha</span>
           </a>
-          <a href="#arena-primos" class="px-6 py-3.5 rounded-2xl glass-blue hover:bg-blue-900/80 text-cyan-200 font-display font-bold text-base transition flex items-center gap-2">
-            <span>🎮</span>
-            <span>Ir para o Jogo da Velha</span>
+          <a href="#momentos-verticais" class="px-6 py-3.5 rounded-2xl glass-blue hover:bg-blue-900/80 text-cyan-200 font-display font-bold text-base transition flex items-center gap-2">
+            <span>📸</span>
+            <span>Ver Nossas Memórias</span>
           </a>
         </div>
       </div>
@@ -580,7 +541,7 @@ html
               Um Ano Cheio de Conquistas e Grandes Aventuras!
             </h3>
             <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
-              Desejo que seus <strong class="text-goldparty">11 anos</strong> venham com muita saúde, aventuras incríveis, jogos emocionantes e conquistas gigantes! Conte comigo em todos os momentos, primo!
+              Desejo que seus <strong class="text-goldparty">11 anos</strong> venham com muita saúde, aventuras incríveis e conquistas gigantes! Conte comigo em todos os momentos, primo!
             </p>
           </div>
         </div>
@@ -588,8 +549,8 @@ html
     </div>
   </section>
 
-  <!-- SEÇÃO 3: GALERIA HORIZONTAL DESLIZANDO DA ESQUERDA PARA A DIREITA (AS OUTRAS 7 FOTOS SEM NUMERAÇÃO) -->
-  <section class="py-14 overflow-hidden">
+  <!-- SEÇÃO 3: GALERIA HORIZONTAL DESLIZANDO DA ESQUERDA PARA A DIREITA -->
+  <section id="galeria-desfile" class="py-14 overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
         <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
@@ -615,7 +576,7 @@ html
       <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#040B1A] to-transparent z-10"></div>
 
       <div id="marquee-track" class="marquee-track flex w-max gap-5 animate-marquee-ltr">
-        <!-- Preenchido via JS com as 7 fotos sem numeração -->
+        <!-- Preenchido via JS com as 7 fotos -->
       </div>
     </div>
   </section>
@@ -689,188 +650,6 @@ html
     </div>
   </section>
 
-  <!-- SEÇÃO 5: ARENA DOS PRIMOS (JOGO DA VELHA + CHAT AO VIVO SINCRONIZADO) -->
-  <section id="arena-primos" class="py-14 px-4 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="px-4 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
-        Interação ao Vivo • João Augusto &amp; José Miguel
-      </span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
-        Arena dos Primos: Jogo da Velha &amp; Chat 🎮
-      </h2>
-      <p class="text-slate-200 text-sm sm:text-base mt-2">
-        Sua identidade já foi definida na entrada! O placar reseta automaticamente a cada <strong>10 partidas</strong> e o chat mantém até <strong>20 mensagens</strong> para ficar sempre leve.
-      </p>
-    </div>
-
-    <!-- Barra de Perfil Ativo & Sala -->
-    <div class="glass-blue rounded-3xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span id="current-player-avatar" class="text-3xl">🎂</span>
-        <div>
-          <p class="text-xs text-cyan-300 font-bold uppercase">Identidade Ativa</p>
-          <p id="current-player-label" class="font-display text-base sm:text-lg font-bold text-white">
-            João Augusto (11 Anos) 🎂
-          </p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        <button type="button" onclick="abrirPainelEntrada()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-xs sm:text-sm shadow hover:brightness-110 transition">
-          🔄 Trocar Perfil (José Miguel / João Augusto / Visitante)
-        </button>
-      </div>
-
-      <!-- Status da Conexão + Código da Sala -->
-      <div class="flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-full bg-[#040B1A] border border-cyan-400/35 text-xs">
-        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span id="sync-status-text" class="text-cyan-200 font-semibold">Conectando sala...</span>
-        <label class="flex items-center gap-1 text-slate-300 font-bold ml-1">
-          <span>Sala:</span>
-          <input
-            id="room-code-input"
-            type="text"
-            maxlength="24"
-            value="joao11-jose9"
-            onchange="alterarSalaPrimos(this.value)"
-            title="Código da Sala dos Primos (use o mesmo nos dois celulares)"
-            class="w-28 px-2 py-0.5 rounded-full bg-[#0A1F44] border border-cyan-400/40 text-goldparty text-xs font-bold focus:outline-none focus:border-goldparty"
-          />
-        </label>
-      </div>
-    </div>
-
-    <!-- Aviso de Limite Automático / Ações do Sistema -->
-    <div id="system-notice-banner" class="hidden mb-6 glass-blue rounded-2xl px-4 py-3 border border-goldparty/50 text-xs sm:text-sm text-goldparty font-semibold text-center"></div>
-
-    <!-- Grid Principal: Jogo da Velha (Esquerda) + Chat de Aniversário (Direita) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- COLUNA 1: JOGO DA VELHA DOS PRIMOS -->
-      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
-                <span>❌⭕</span>
-                <span>Jogo da Velha</span>
-              </h3>
-              <p class="text-[11px] text-cyan-300 font-semibold">
-                Partidas no ciclo: <span id="matches-played-count" class="text-goldparty font-bold">0</span>/10 (zera automático aos 10)
-              </p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="reiniciarJogoDaVelha()" class="px-3 py-1.5 rounded-xl bg-blue-600/40 hover:bg-blue-600/60 text-cyan-200 text-xs font-bold transition">
-                🔄 Nova Partida
-              </button>
-              <button type="button" onclick="zerarPlacarManual()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-goldparty text-xs font-bold transition">
-                🧹 Zerar Placar
-              </button>
-            </div>
-          </div>
-
-          <!-- Placar -->
-          <div class="grid grid-cols-3 gap-2 mb-5 text-center">
-            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-cyan-400/35">
-              <span class="text-xs text-cyan-300 block font-bold">🎂 João Augusto</span>
-              <span id="score-x" class="font-display text-2xl font-bold text-white">0</span>
-            </div>
-            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-blue-400/25">
-              <span class="text-xs text-blue-200 block font-bold">🤝 Empates</span>
-              <span id="score-draw" class="font-display text-2xl font-bold text-blue-100">0</span>
-            </div>
-            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-amber-400/35">
-              <span class="text-xs text-goldparty block font-bold">🤟 José Miguel</span>
-              <span id="score-o" class="font-display text-2xl font-bold text-goldparty">0</span>
-            </div>
-          </div>
-
-          <!-- Status da Vez -->
-          <div id="ttt-turn-banner" class="mb-4 py-2.5 px-4 rounded-2xl bg-[#0B1D3F] border border-cyan-400/35 text-center font-display font-bold text-sm sm:text-base text-cyan-200">
-            Vez de: 🎂 João Augusto (11 Anos)
-          </div>
-
-          <!-- Tabuleiro 3x3 -->
-          <div id="ttt-board" class="grid grid-cols-3 gap-3 max-w-xs mx-auto aspect-square">
-            <!-- 9 células geradas pelo JS -->
-          </div>
-        </div>
-
-        <!-- Modo Treino Rápido -->
-        <div class="mt-6 pt-4 border-t border-blue-400/25 flex items-center justify-between gap-2 text-xs text-slate-200">
-          <span>Testando sozinho agora?</span>
-          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-cyan-300">
-            <input id="bot-mode-toggle" type="checkbox" class="rounded accent-cyan-400 w-4 h-4" />
-            <span>Jogar contra Robô Azul 🤖</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- COLUNA 2: CHAT VISUAL DE FELIZ ANIVERSÁRIO -->
-      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between min-h-[450px]">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
-                <span>💬</span>
-                <span>Chat da Homenagem</span>
-              </h3>
-              <p class="text-[11px] text-cyan-300 font-semibold">
-                Mensagens na sala: <span id="chat-count-label" class="text-goldparty font-bold">1</span>/20 (apaga as mais antigas ao passar de 20)
-              </p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="limparConversasManual()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-bold transition">
-                🗑️ Limpar Conversas
-              </button>
-              <span class="text-xs px-2.5 py-1 rounded-full bg-[#040B1A] border border-cyan-400/35 text-cyan-300 font-bold">
-                Ao Vivo 🤟
-              </span>
-            </div>
-          </div>
-          <p class="text-xs text-slate-200 mb-3">
-            Mande sua reação, emojis e sinais! Aparece na hora para João Augusto e José Miguel.
-          </p>
-        </div>
-
-        <!-- Lista de Mensagens -->
-        <div id="chat-messages" class="chat-scroll flex-1 max-h-64 overflow-y-auto space-y-2.5 pr-1 mb-4 p-3 rounded-2xl bg-[#040B1A]/90 border border-blue-500/30">
-          <!-- Mensagens carregadas via JS / Firebase RTDB -->
-        </div>
-
-        <!-- Botões de Resposta Rápida em Libras / Emojis -->
-        <div class="flex flex-wrap gap-1.5 mb-3">
-          <button type="button" onclick="enviarMensagemRapida('🤟 Amei a homenagem, José Miguel!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
-            🤟 Amei a homenagem!
-          </button>
-          <button type="button" onclick="enviarMensagemRapida('🙌 Parabéns pelos 11 anos, João Augusto!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
-            🙌 Parabéns 11 anos!
-          </button>
-          <button type="button" onclick="enviarMensagemRapida('🎂 O bolo estava top demais!')" class="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 text-xs font-bold text-goldparty transition">
-            🎂 Bolo top!
-          </button>
-          <button type="button" onclick="enviarMensagemRapida('🎮 Bora mais uma no Jogo da Velha!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
-            🎮 Bora jogar!
-          </button>
-        </div>
-
-        <!-- Campo de Envio de Mensagem -->
-        <form onsubmit="enviarMensagemForm(event)" class="flex gap-2">
-          <input
-            id="chat-input"
-            type="text"
-            maxlength="160"
-            placeholder="Escreva aqui: E aí João Augusto, gostou da homenagem? 🤟"
-            class="flex-1 px-4 py-3 rounded-2xl bg-[#040B1A] border border-blue-400/45 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-400"
-          />
-          <button type="submit" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
-            Enviar 🚀
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- RODAPÉ -->
   <footer class="py-10 px-4 text-center border-t border-blue-500/25 mt-10 bg-[#040B1A]">
     <div class="max-w-xl mx-auto space-y-2">
@@ -895,37 +674,9 @@ html
     </div>
   </div>
 
-  <!-- SCRIPT PRINCIPAL + BANCO REALTIME DATABASE (FIREBASE) + FALLBACKS -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      set,
-      push,
-      onValue,
-      remove
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
-    // =========================================================================
-    // CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE (COLE AS CHAVES DO SEU PROJETO AQUI)
-    // =========================================================================
-    const FIREBASE_RTDB_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      databaseURL: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
-
-    const LIMITE_PARTIDAS_CICLO = 10;
-    const LIMITE_MENSAGENS_CHAT = 20;
-
-    // =========================================================================
-    // 1. DADOS DAS 7 FOTOS DO CARROSSEL HORIZONTAL (ESQUERDA -> DIREITA, SEM NUMERAÇÃO)
-    // =========================================================================
+  <!-- SCRIPT PRINCIPAL DA HOMENAGEM -->
+  <script>
+    // 1. DADOS DAS 7 FOTOS DO CARROSSEL HORIZONTAL (ESQUERDA -> DIREITA)
     const fotosCarrossel = [
       {
         url: "https://i.ibb.co/HD7NZfwQ/IMG-20261202-WA0035.jpg",
@@ -994,9 +745,7 @@ html
       `).join("");
     }
 
-    // =========================================================================
     // 2. SISTEMA DE CONFETES ANIMADOS (CANVAS RESPONSIVO)
-    // =========================================================================
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let particulas = [];
@@ -1009,7 +758,7 @@ html
     window.addEventListener("resize", redimensionarCanvas);
     redimensionarCanvas();
 
-    window.dispararConfetes = function(quantidade = 80) {
+    function dispararConfetes(quantidade = 80) {
       for (let i = 0; i < quantidade; i++) {
         particulas.push({
           x: Math.random() * canvas.width,
@@ -1023,7 +772,7 @@ html
           vrot: -6 + Math.random() * 12
         });
       }
-    };
+    }
 
     function animarConfetes() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1044,29 +793,48 @@ html
       requestAnimationFrame(animarConfetes);
     }
 
-    // =========================================================================
-    // 3. INTERAÇÕES DE LIBRAS, BOLO E GALERIA
-    // =========================================================================
-    window.trocarFalaMascote = function(texto) {
+    // 3. ENTRADA NA HOMENAGEM ("SOU O JOSÉ MIGUEL" / "SOU O JOÃO AUGUSTO")
+    function entrarNaHomenagem(quem) {
+      const sub = document.getElementById("header-welcome-sub");
+      const balao = document.getElementById("mascot-speech");
+
+      if (quem === "jose") {
+        if (sub) sub.textContent = "Olá, José Miguel! Homenagem pronta para João Augusto 🤟";
+        if (balao) {
+          balao.innerHTML = `"🤟 E aí, José Miguel! Sua homenagem em Libras para os 11 anos de João Augusto está no ar!"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+        }
+      } else {
+        if (sub) sub.textContent = "Feliz 11 Anos, João Augusto! Feita por José Miguel 🎂";
+        if (balao) {
+          balao.innerHTML = `"🎂 Feliz 11 Anos, João Augusto! O primo José Miguel preparou tudo isso pra você!"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+        }
+      }
+
+      document.getElementById("entry-gate-modal").classList.add("hidden");
+      dispararConfetes(90);
+    }
+
+    // 4. INTERAÇÕES DE LIBRAS, BOLO E GALERIA
+    function trocarFalaMascote(texto) {
       const balao = document.getElementById("mascot-speech");
       if (balao) {
         balao.innerHTML = `"${texto}"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
       }
-      window.dispararConfetes(35);
-    };
+      dispararConfetes(35);
+    }
 
-    window.ativarCardLibras = function(el, mensagem) {
+    function ativarCardLibras(el, mensagem) {
       const banner = document.getElementById("libras-feedback-banner");
       if (banner) {
         banner.textContent = mensagem;
         banner.classList.add("bg-blue-600/50");
         setTimeout(() => banner.classList.remove("bg-blue-600/50"), 500);
       }
-      window.dispararConfetes(25);
-    };
+      dispararConfetes(25);
+    }
 
     let esteiraPausada = false;
-    window.alternarEsteira = function() {
+    function alternarEsteira() {
       const track = document.getElementById("marquee-track");
       const icon = document.getElementById("marquee-icon");
       const text = document.getElementById("marquee-text");
@@ -1080,20 +848,20 @@ html
         icon.textContent = "⏸️";
         text.textContent = "Pausar Desfile";
       }
-    };
+    }
 
-    window.abrirModalFoto = function(src, legenda) {
+    function abrirModalFoto(src, legenda) {
       const modal = document.getElementById("photo-modal");
       document.getElementById("modal-img").src = src;
       document.getElementById("modal-caption").textContent = legenda;
       modal.classList.remove("hidden");
-    };
+    }
 
-    window.fecharModalFoto = function() {
+    function fecharModalFoto() {
       document.getElementById("photo-modal").classList.add("hidden");
-    };
+    }
 
-    window.apagarVela = function() {
+    function apagarVela() {
       const flame = document.getElementById("candle-flame-group");
       const smoke = document.getElementById("candle-smoke-group");
       const instruction = document.getElementById("cake-instruction");
@@ -1106,17 +874,17 @@ html
         instruction.innerHTML = "🎉 <strong class='text-goldparty'>UHUUUL! Pedido feito!</strong> Feliz 11 Anos, João Augusto! 🤟🎂";
         btnBlow.classList.add("hidden");
         btnRelight.classList.remove("hidden");
-        window.dispararConfetes(140);
+        dispararConfetes(140);
       }
-    };
+    }
 
-    window.acenderVela = function() {
+    function acenderVela() {
       document.getElementById("candle-flame-group").classList.remove("hidden");
       document.getElementById("candle-smoke-group").classList.add("hidden");
       document.getElementById("cake-instruction").textContent = "Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!";
       document.getElementById("btn-blow-candle").classList.remove("hidden");
       document.getElementById("btn-relight-candle").classList.add("hidden");
-    };
+    }
 
     function iniciarAnimacaoRolagem() {
       const observer = new IntersectionObserver(
@@ -1132,710 +900,12 @@ html
       document.querySelectorAll(".reveal-card").forEach((card) => observer.observe(card));
     }
 
-    // =========================================================================
-    // 4. PAINEL DE ENTRADA SEM SENHA & IDENTIDADE DO JOGADOR
-    // =========================================================================
-    let perfilAtivo = "aniversariante"; // 'primo' | 'aniversariante' | 'visitante'
-    let salaAtualId = "joao11-jose9";
-
-    function atualizarVisualPerfil() {
-      const avatarEl = document.getElementById("current-player-avatar");
-      const labelEl = document.getElementById("current-player-label");
-
-      if (perfilAtivo === "primo") {
-        avatarEl.textContent = "🤟";
-        labelEl.textContent = "José Miguel (Primo • Libras)";
-      } else if (perfilAtivo === "visitante") {
-        avatarEl.textContent = "👀";
-        labelEl.textContent = "Visitante (Vez Livre / Chat)";
-      } else {
-        avatarEl.textContent = "🎂";
-        labelEl.textContent = "João Augusto (11 Anos)";
-      }
-    }
-
-    window.sincronizarInputSala = function(valor) {
-      const limpo = sanitizarSala(valor);
-      const roomInput = document.getElementById("room-code-input");
-      if (roomInput) roomInput.value = limpo;
-    };
-
-    window.abrirPainelEntrada = function() {
-      const entryInput = document.getElementById("entry-room-input");
-      if (entryInput) entryInput.value = salaAtualId;
-      document.getElementById("entry-gate-modal").classList.remove("hidden");
-    };
-
-    window.entrarComPerfil = function(role) {
-      perfilAtivo = role;
-      try {
-        localStorage.setItem("homenagem_11_perfil_v1", perfilAtivo);
-      } catch (_) {}
-
-      const entryInput = document.getElementById("entry-room-input");
-      const novaSala = sanitizarSala(entryInput ? entryInput.value : salaAtualId);
-      atualizarVisualPerfil();
-      document.getElementById("entry-gate-modal").classList.add("hidden");
-
-      if (novaSala !== salaAtualId) {
-        window.alterarSalaPrimos(novaSala);
-      }
-      renderizarTabuleiro();
-      renderizarChat();
-      window.dispararConfetes(45);
-    };
-
-    // =========================================================================
-    // 5. JOGO DA VELHA + CHAT COM LIMITES AUTOMÁTICOS (10 PARTIDAS / 20 MENSAGENS)
-    // =========================================================================
-    let estadoJogo = {
-      board: ["", "", "", "", "", "", "", "", ""],
-      turn: "X",
-      winner: null,
-      scores: { X: 0, O: 0, draw: 0 },
-      matchesInCycle: 0,
-      seq: 0,
-      lastEventId: "",
-      updatedAt: Date.now()
-    };
-
-    const mensagemBoasVindas = {
-      id: "welcome-joao-11",
-      senderRole: "primo",
-      senderName: "José Miguel 🤟",
-      text: "Feliz 11 anos, João Augusto! E aí, gostou da homenagem que fiz pra você? 🎂💙",
-      createdAt: 1700000000000
-    };
-
-    let mensagensChat = [mensagemBoasVindas];
-    const idsProcessados = new Set();
-
-    function sanitizarSala(raw) {
-      return String(raw || "joao11-jose9")
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]/g, "")
-        .slice(0, 24) || "joao11-jose9";
-    }
-
-    function mostrarAvisoSistema(texto) {
-      const banner = document.getElementById("system-notice-banner");
-      if (!banner) return;
-      banner.textContent = texto;
-      banner.classList.remove("hidden");
-      clearTimeout(mostrarAvisoSistema._timer);
-      mostrarAvisoSistema._timer = setTimeout(() => {
-        banner.classList.add("hidden");
-      }, 6500);
-    }
-
-    function chaveStorage(tipo, roomId) {
-      return `primos11_rtdb_v3_${roomId}_${tipo}`;
-    }
-
-    function lerJogoLocal(roomId) {
-      try {
-        const raw = localStorage.getItem(chaveStorage("game", roomId));
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            board: Array.isArray(parsed.board) && parsed.board.length === 9 ? parsed.board : ["", "", "", "", "", "", "", "", ""],
-            turn: parsed.turn === "O" ? "O" : "X",
-            winner: parsed.winner || null,
-            scores: {
-              X: Number(parsed.scores?.X || 0),
-              O: Number(parsed.scores?.O || 0),
-              draw: Number(parsed.scores?.draw || 0)
-            },
-            matchesInCycle: Number(parsed.matchesInCycle || 0),
-            seq: Number(parsed.seq || 0),
-            lastEventId: String(parsed.lastEventId || ""),
-            updatedAt: Number(parsed.updatedAt || Date.now())
-          };
-        }
-      } catch (_) {}
-      return {
-        board: ["", "", "", "", "", "", "", "", ""],
-        turn: "X",
-        winner: null,
-        scores: { X: 0, O: 0, draw: 0 },
-        matchesInCycle: 0,
-        seq: 0,
-        lastEventId: "",
-        updatedAt: Date.now()
-      };
-    }
-
-    function salvarJogoLocal(roomId, gameObj) {
-      try {
-        localStorage.setItem(chaveStorage("game", roomId), JSON.stringify(gameObj));
-      } catch (_) {}
-    }
-
-    function aplicarLimiteChat(lista) {
-      const ordenadas = [...lista].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      let removidas = 0;
-      if (ordenadas.length > LIMITE_MENSAGENS_CHAT) {
-        removidas = ordenadas.length - LIMITE_MENSAGENS_CHAT;
-        ordenadas.splice(0, removidas);
-      }
-      return { mensagens: ordenadas, removidas };
-    }
-
-    function lerChatLocal(roomId) {
-      try {
-        const raw = localStorage.getItem(chaveStorage("chat", roomId));
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return aplicarLimiteChat(parsed).mensagens;
-          }
-        }
-      } catch (_) {}
-      return [mensagemBoasVindas];
-    }
-
-    function salvarChatLocal(roomId, msgs) {
-      try {
-        localStorage.setItem(chaveStorage("chat", roomId), JSON.stringify(aplicarLimiteChat(msgs).mensagens));
-      } catch (_) {}
-    }
-
-    function mesclarChat(novasMsgs, exibirAvisoLimite = false) {
-      const mapa = new Map();
-      for (const m of mensagensChat) {
-        if (!m || !m.text) continue;
-        const k = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
-        mapa.set(k, m);
-      }
-      for (const m of novasMsgs) {
-        if (!m || !m.text) continue;
-        const k = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
-        if (!mapa.has(k)) mapa.set(k, m);
-      }
-      const { mensagens, removidas } = aplicarLimiteChat(Array.from(mapa.values()));
-      mensagensChat = mensagens;
-      salvarChatLocal(salaAtualId, mensagensChat);
-      if (exibirAvisoLimite && removidas > 0) {
-        mostrarAvisoSistema(`💬 Limite de ${LIMITE_MENSAGENS_CHAT} mensagens atingido: ${removidas} mensagem(ns) mais antiga(s) foram removida(s) automaticamente para manter o chat leve.`);
-      }
-    }
-
-    // BroadcastChannel entre abas do mesmo navegador
-    let bc = null;
-    function conectarBroadcastChannel(roomId) {
-      if (bc) {
-        try { bc.close(); } catch (_) {}
-      }
-      if (typeof BroadcastChannel !== "undefined") {
-        bc = new BroadcastChannel(`primos11_bc_${roomId}`);
-        bc.onmessage = (ev) => {
-          const data = ev.data;
-          if (!data || data.roomId !== salaAtualId) return;
-          if (data.eventId && idsProcessados.has(data.eventId)) return;
-          if (data.eventId) idsProcessados.add(data.eventId);
-
-          if (data.type === "GAME_SYNC" && data.payload) {
-            aceitarEstadoRemoto(data.payload);
-          } else if (data.type === "CHAT_SYNC" && Array.isArray(data.payload)) {
-            mensagensChat = aplicarLimiteChat(data.payload).mensagens;
-            salvarChatLocal(salaAtualId, mensagensChat);
-            renderizarChat();
-          }
-        };
-      }
-    }
-
-    // Conexão opcional com Firebase Realtime Database (quando o usuário preenche FIREBASE_RTDB_CONFIG)
-    let rtdb = null;
-    let rtdbGameRef = null;
-    let rtdbChatRef = null;
-    let unsubGame = null;
-    let unsubChat = null;
-    let suprimindoEchoChat = false;
-
-    function atualizarIndicadorBanco(texto, conectado) {
-      const statusEl = document.getElementById("sync-status-text");
-      const dotEl = document.getElementById("sync-dot");
-      if (statusEl) statusEl.textContent = texto;
-      if (dotEl) {
-        dotEl.className = conectado
-          ? "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"
-          : "w-2.5 h-2.5 rounded-full bg-amber-400";
-      }
-    }
-
-    function conectarFirebaseRTDB(roomId) {
-      if (typeof unsubGame === "function") {
-        try { unsubGame(); } catch (_) {}
-        unsubGame = null;
-      }
-      if (typeof unsubChat === "function") {
-        try { unsubChat(); } catch (_) {}
-        unsubChat = null;
-      }
-
-      const temConfig = FIREBASE_RTDB_CONFIG.apiKey && FIREBASE_RTDB_CONFIG.databaseURL;
-      if (!temConfig) {
-        atualizarIndicadorBanco("Modo Local + Entre Abas (Pronto p/ Firebase)", false);
-        return;
-      }
-
-      try {
-        const app = initializeApp(FIREBASE_RTDB_CONFIG, `app_${roomId}`);
-        rtdb = getDatabase(app);
-        rtdbGameRef = ref(rtdb, `salas/${roomId}/jogo`);
-        rtdbChatRef = ref(rtdb, `salas/${roomId}/chat`);
-        atualizarIndicadorBanco("Firebase RTDB Conectado 🌐", true);
-
-        unsubGame = onValue(rtdbGameRef, (snap) => {
-          if (!snap.exists()) return;
-          const val = snap.val();
-          if (!val) return;
-          const remoto = {
-            board: Array.isArray(val.board) && val.board.length === 9 ? val.board : ["", "", "", "", "", "", "", "", ""],
-            turn: val.turn === "O" ? "O" : "X",
-            winner: val.winner || null,
-            scores: {
-              X: Number(val.scores?.X || 0),
-              O: Number(val.scores?.O || 0),
-              draw: Number(val.scores?.draw || 0)
-            },
-            matchesInCycle: Number(val.matchesInCycle || 0),
-            seq: Number(val.seq || 0),
-            lastEventId: String(val.lastEventId || ""),
-            updatedAt: Number(val.updatedAt || Date.now())
-          };
-          aceitarEstadoRemoto(remoto);
-        });
-
-        unsubChat = onValue(rtdbChatRef, (snap) => {
-          if (suprimindoEchoChat) return;
-          if (!snap.exists()) {
-            mensagensChat = [mensagemBoasVindas];
-            salvarChatLocal(salaAtualId, mensagensChat);
-            renderizarChat();
-            return;
-          }
-          const rawObj = snap.val();
-          const lista = Object.entries(rawObj || {}).map(([key, item]) => ({
-            id: item?.id || key,
-            senderRole: item?.senderRole || "visitante",
-            senderName: item?.senderName || "Visitante 👀",
-            text: String(item?.text || ""),
-            createdAt: Number(item?.createdAt || Date.now())
-          }));
-          const { mensagens, removidas } = aplicarLimiteChat(lista);
-          mensagensChat = mensagens;
-          salvarChatLocal(salaAtualId, mensagensChat);
-          renderizarChat();
-
-          // Mantém o banco limpo caso passe de 20 mensagens
-          if (removidas > 0 && rtdbChatRef) {
-            gravarListaChatNoRTDB(mensagensChat);
-          }
-        });
-      } catch (err) {
-        console.warn("Falha ao iniciar Firebase RTDB:", err);
-        atualizarIndicadorBanco("Fallback Local Ativo", false);
-      }
-    }
-
-    async function gravarListaChatNoRTDB(listaLimitada) {
-      if (!rtdbChatRef) return;
-      suprimindoEchoChat = true;
-      try {
-        const mapaObj = {};
-        listaLimitada.forEach((m, i) => {
-          const chave = String(m.id || `msg_${i}`).replace(/[.#$/[\]]/g, "_");
-          mapaObj[chave] = m;
-        });
-        await set(rtdbChatRef, mapaObj);
-      } catch (e) {
-        console.warn("Erro ao podar chat no RTDB:", e);
-      } finally {
-        setTimeout(() => { suprimindoEchoChat = false; }, 120);
-      }
-    }
-
-    function aceitarEstadoRemoto(remoto) {
-      if (remoto.lastEventId && idsProcessados.has(remoto.lastEventId)) return;
-      // Aceita se sequência for maior ou se resetou para 0 com timestamp mais recente
-      const ehMaisNovo =
-        (remoto.seq || 0) > (estadoJogo.seq || 0) ||
-        ((remoto.seq || 0) === 0 && (estadoJogo.seq || 0) > 0 && (remoto.updatedAt || 0) > (estadoJogo.updatedAt || 0));
-
-      if (!ehMaisNovo) return;
-      if (remoto.lastEventId) idsProcessados.add(remoto.lastEventId);
-
-      estadoJogo = remoto;
-      salvarJogoLocal(salaAtualId, estadoJogo);
-      renderizarTabuleiro();
-    }
-
-    async function persistirJogo(eventIdGerado) {
-      estadoJogo.seq = Number(estadoJogo.seq || 0) + 1;
-      estadoJogo.updatedAt = Date.now();
-      estadoJogo.lastEventId = eventIdGerado;
-      if (eventIdGerado) idsProcessados.add(eventIdGerado);
-
-      salvarJogoLocal(salaAtualId, estadoJogo);
-      renderizarTabuleiro();
-
-      if (bc) {
-        bc.postMessage({
-          type: "GAME_SYNC",
-          roomId: salaAtualId,
-          eventId: eventIdGerado,
-          payload: estadoJogo
-        });
-      }
-
-      if (rtdbGameRef) {
-        try {
-          await set(rtdbGameRef, estadoJogo);
-        } catch (e) {
-          console.warn("Erro ao gravar jogo no RTDB:", e);
-        }
-      }
-    }
-
-    window.alterarSalaPrimos = function(novoCodigo) {
-      const limpo = sanitizarSala(novoCodigo);
-      salaAtualId = limpo;
-      const roomInput = document.getElementById("room-code-input");
-      const entryInput = document.getElementById("entry-room-input");
-      if (roomInput) roomInput.value = salaAtualId;
-      if (entryInput) entryInput.value = salaAtualId;
-
-      estadoJogo = lerJogoLocal(salaAtualId);
-      mensagensChat = lerChatLocal(salaAtualId);
-      idsProcessados.clear();
-      if (estadoJogo.lastEventId) idsProcessados.add(estadoJogo.lastEventId);
-
-      conectarBroadcastChannel(salaAtualId);
-      conectarFirebaseRTDB(salaAtualId);
-      renderizarTabuleiro();
-      renderizarChat();
-    };
-
-    function verificarVencedor(b) {
-      const linhas = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],
-        [0, 4, 8], [2, 4, 6]
-      ];
-      for (const [a, c, d] of linhas) {
-        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
-      }
-      if (b.every((cell) => cell !== "")) return "DRAW";
-      return null;
-    }
-
-    function registrarFimDePartida(resultado) {
-      estadoJogo.winner = resultado;
-      if (resultado === "X") {
-        estadoJogo.scores.X = Number(estadoJogo.scores.X || 0) + 1;
-        window.dispararConfetes(75);
-      } else if (resultado === "O") {
-        estadoJogo.scores.O = Number(estadoJogo.scores.O || 0) + 1;
-        window.dispararConfetes(75);
-      } else if (resultado === "DRAW") {
-        estadoJogo.scores.draw = Number(estadoJogo.scores.draw || 0) + 1;
-      }
-
-      estadoJogo.matchesInCycle = Number(estadoJogo.matchesInCycle || 0) + 1;
-
-      // Limite automático de 10 partidas jogadas para manter o sistema leve
-      if (estadoJogo.matchesInCycle >= LIMITE_PARTIDAS_CICLO) {
-        estadoJogo.scores = { X: 0, O: 0, draw: 0 };
-        estadoJogo.matchesInCycle = 0;
-        mostrarAvisoSistema(`🔄 Limite de ${LIMITE_PARTIDAS_CICLO} partidas atingido! O placar foi zerado automaticamente para manter o sistema leve.`);
-      }
-    }
-
-    window.jogarCelula = async function(index) {
-      if (estadoJogo.winner || estadoJogo.board[index] !== "") return;
-
-      const botAtivo = document.getElementById("bot-mode-toggle")?.checked;
-
-      // Se perfil for 'visitante', ele pode jogar na vez ativa quando não há bloqueio ou assumir a vez
-      if (!botAtivo && perfilAtivo !== "visitante") {
-        const simboloEsperado = perfilAtivo === "aniversariante" ? "X" : "O";
-        if (estadoJogo.turn !== simboloEsperado) {
-          const banner = document.getElementById("ttt-turn-banner");
-          banner.textContent = `⏳ Calma! Agora é a vez de ${estadoJogo.turn === "X" ? "🎂 João Augusto (11 Anos)" : "🤟 José Miguel"}!`;
-          return;
-        }
-      }
-
-      estadoJogo.board[index] = estadoJogo.turn;
-      const res = verificarVencedor(estadoJogo.board);
-      const eventId = `move_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-      if (res) {
-        registrarFimDePartida(res);
-        await persistirJogo(eventId);
-        return;
-      }
-
-      estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
-      await persistirJogo(eventId);
-
-      // Jogada automática do Robô Azul se ativado
-      if (botAtivo && !estadoJogo.winner) {
-        setTimeout(async () => {
-          if (estadoJogo.winner) return;
-          const vazias = estadoJogo.board
-            .map((v, i) => (v === "" ? i : null))
-            .filter((v) => v !== null);
-          if (vazias.length === 0) return;
-
-          const escolha = vazias[Math.floor(Math.random() * vazias.length)];
-          estadoJogo.board[escolha] = estadoJogo.turn;
-          const resBot = verificarVencedor(estadoJogo.board);
-          const botEventId = `bot_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-          if (resBot) {
-            registrarFimDePartida(resBot);
-          } else {
-            estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
-          }
-          await persistirJogo(botEventId);
-        }, 420);
-      }
-    };
-
-    window.reiniciarJogoDaVelha = async function() {
-      estadoJogo.board = ["", "", "", "", "", "", "", "", ""];
-      estadoJogo.turn = "X";
-      estadoJogo.winner = null;
-      const eventId = `restart_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      await persistirJogo(eventId);
-    };
-
-    window.zerarPlacarManual = async function() {
-      estadoJogo.board = ["", "", "", "", "", "", "", "", ""];
-      estadoJogo.turn = "X";
-      estadoJogo.winner = null;
-      estadoJogo.scores = { X: 0, O: 0, draw: 0 };
-      estadoJogo.matchesInCycle = 0;
-      const eventId = `reset_score_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      await persistirJogo(eventId);
-      mostrarAvisoSistema("🧹 Placar zerado manualmente! Nova contagem de partidas iniciada.");
-    };
-
-    function renderizarTabuleiro() {
-      const boardEl = document.getElementById("ttt-board");
-      const banner = document.getElementById("ttt-turn-banner");
-      const matchesEl = document.getElementById("matches-played-count");
-      if (!boardEl) return;
-
-      document.getElementById("score-x").textContent = estadoJogo.scores.X;
-      document.getElementById("score-o").textContent = estadoJogo.scores.O;
-      document.getElementById("score-draw").textContent = estadoJogo.scores.draw;
-      if (matchesEl) matchesEl.textContent = String(estadoJogo.matchesInCycle || 0);
-
-      if (estadoJogo.winner === "X") {
-        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>João Augusto (11 Anos) 🎂</span>!";
-      } else if (estadoJogo.winner === "O") {
-        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>José Miguel 🤟</span>!";
-      } else if (estadoJogo.winner === "DRAW") {
-        banner.textContent = "🤝 Deu Empate! Primos igualmente craques!";
-      } else {
-        banner.textContent =
-          estadoJogo.turn === "X"
-            ? "Vez de: 🎂 João Augusto (11 Anos)"
-            : "Vez de: 🤟 José Miguel";
-      }
-
-      boardEl.innerHTML = estadoJogo.board
-        .map((cell, idx) => {
-          const icone = cell === "X" ? "🎂" : cell === "O" ? "🤟" : "";
-          const bgClasse =
-            cell === "X"
-              ? "bg-cyan-500/25 border-cyan-400"
-              : cell === "O"
-              ? "bg-amber-400/25 border-goldparty"
-              : "bg-[#040B1A]/90 border-blue-400/35 hover:bg-blue-900/70";
-          return `
-            <button
-              type="button"
-              onclick="jogarCelula(${idx})"
-              class="rounded-2xl border-2 ${bgClasse} flex items-center justify-center text-3xl sm:text-4xl font-bold shadow-inner transition active:scale-90 aspect-square"
-              aria-label="Casa ${idx + 1}"
-            >
-              ${icone}
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    // Chat com limite automático de 20 mensagens e botão de limpar conversas
-    function obterNomeRemetenteAtivo() {
-      if (perfilAtivo === "primo") return "José Miguel 🤟";
-      if (perfilAtivo === "visitante") return "Visitante 👀";
-      return "João Augusto (11 Anos) 🎂";
-    }
-
-    async function publicarMensagemChat(texto) {
-      const limpo = texto.trim();
-      if (!limpo) return;
-
-      const agora = Date.now();
-      const eventId = `chat_${agora}_${Math.random().toString(36).slice(2, 7)}`;
-      idsProcessados.add(eventId);
-
-      const novaMsg = {
-        id: eventId,
-        senderRole: perfilAtivo,
-        senderName: obterNomeRemetenteAtivo(),
-        text: limpo,
-        createdAt: agora
-      };
-
-      mesclarChat([novaMsg], true);
-      renderizarChat();
-
-      if (bc) {
-        bc.postMessage({
-          type: "CHAT_SYNC",
-          roomId: salaAtualId,
-          eventId,
-          payload: mensagensChat
-        });
-      }
-
-      if (rtdbChatRef) {
-        try {
-          suprimindoEchoChat = true;
-          await push(rtdbChatRef, novaMsg);
-          if (mensagensChat.length >= LIMITE_MENSAGENS_CHAT) {
-            await gravarListaChatNoRTDB(mensagensChat);
-          }
-        } catch (e) {
-          console.warn("Erro ao enviar mensagem no RTDB:", e);
-        } finally {
-          setTimeout(() => { suprimindoEchoChat = false; }, 120);
-        }
-      }
-    }
-
-    window.limparConversasManual = async function() {
-      const eventId = `clear_chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      idsProcessados.add(eventId);
-      mensagensChat = [mensagemBoasVindas];
-      salvarChatLocal(salaAtualId, mensagensChat);
-      renderizarChat();
-      mostrarAvisoSistema("🗑️ Conversas limpas! O chat está pronto para novos testes.");
-
-      if (bc) {
-        bc.postMessage({
-          type: "CHAT_SYNC",
-          roomId: salaAtualId,
-          eventId,
-          payload: mensagensChat
-        });
-      }
-
-      if (rtdbChatRef) {
-        try {
-          suprimindoEchoChat = true;
-          await remove(rtdbChatRef);
-          await gravarListaChatNoRTDB(mensagensChat);
-        } catch (e) {
-          console.warn("Erro ao limpar chat no RTDB:", e);
-        } finally {
-          setTimeout(() => { suprimindoEchoChat = false; }, 120);
-        }
-      }
-    };
-
-    window.enviarMensagemForm = function(e) {
-      e.preventDefault();
-      const input = document.getElementById("chat-input");
-      if (!input.value.trim()) return;
-      publicarMensagemChat(input.value);
-      input.value = "";
-    };
-
-    window.enviarMensagemRapida = function(texto) {
-      publicarMensagemChat(texto);
-      window.dispararConfetes(25);
-    };
-
-    function renderizarChat() {
-      const container = document.getElementById("chat-messages");
-      const countEl = document.getElementById("chat-count-label");
-      if (!container) return;
-
-      if (countEl) {
-        countEl.textContent = String(mensagensChat.length);
-      }
-
-      container.innerHTML = mensagensChat
-        .map((m) => {
-          const souEu = m.senderRole === perfilAtivo;
-          const corNome =
-            m.senderRole === "aniversariante"
-              ? "text-cyan-300"
-              : m.senderRole === "primo"
-              ? "text-goldparty"
-              : "text-sky-200";
-          return `
-            <div class="flex flex-col ${souEu ? "items-end" : "items-start"}">
-              <span class="text-[11px] font-bold ${corNome} mb-0.5 px-1">
-                ${escapeHTML(m.senderName)}
-              </span>
-              <div class="max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-snug ${
-                souEu
-                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-br-sm"
-                  : "bg-blue-900/80 text-blue-50 border border-blue-400/25 rounded-bl-sm"
-              }">
-                ${escapeHTML(m.text)}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // =========================================================================
-    // 6. INICIALIZAÇÃO AO CARREGAR A PÁGINA
-    // =========================================================================
+    // 5. INICIALIZAÇÃO AO CARREGAR A PÁGINA
     window.addEventListener("load", () => {
-      try {
-        const salvoPerfil = localStorage.getItem("homenagem_11_perfil_v1");
-        if (salvoPerfil === "primo" || salvoPerfil === "aniversariante" || salvoPerfil === "visitante") {
-          perfilAtivo = salvoPerfil;
-        }
-      } catch (_) {}
-
-      atualizarVisualPerfil();
       montarCarrosselHorizontal();
       iniciarAnimacaoRolagem();
       animarConfetes();
-      window.dispararConfetes(75);
-
-      estadoJogo = lerJogoLocal(salaAtualId);
-      mensagensChat = lerChatLocal(salaAtualId);
-      if (estadoJogo.lastEventId) idsProcessados.add(estadoJogo.lastEventId);
-
-      conectarBroadcastChannel(salaAtualId);
-      conectarFirebaseRTDB(salaAtualId);
-      renderizarTabuleiro();
-      renderizarChat();
+      dispararConfetes(75);
     });
   </script>
 </body>
