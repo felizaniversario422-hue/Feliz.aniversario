@@ -1,1179 +1,916 @@
+html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11 Anos do João Augusto • Homenagem em Libras de José Miguel</title>
+  <title>Feliz 11 Anos, João Augusto! 🤟🎂</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (divertida e amigável) & Plus Jakarta Sans (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0a1f44',
+              950: '#040b1a',
+            },
+            cyanpop: '#38bdf8',
+            goldparty: '#facc15',
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'float-fast': 'floatSlow 3.2s ease-in-out infinite',
+            'wiggle-hand': 'wiggleHand 2.2s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s infinite',
+            'marquee-ltr': 'marqueeLTR 34s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+            },
+            wiggleHand: {
+              '0%, 100%': { transform: 'rotate(-8deg) scale(1)' },
+              '50%': { transform: 'rotate(10deg) scale(1.07)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.45)' },
+              '50%': { boxShadow: '0 0 28px 8px rgba(56, 189, 248, 0.25)' },
+            },
+            marqueeLTR: {
+              '0%': { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg-deep: #040b1a;
-      --bg-navy: #07132b;
-      --card-bg: #0b1c3d;
-      --card-bg-2: #0f2552;
-      --border-blue: rgba(56, 189, 248, 0.24);
-      --cyan: #38bdf8;
-      --cyan-bright: #7dd3fc;
-      --gold: #facc15;
-      --gold-soft: #fde047;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --success: #22c55e;
-      --danger: #f43f5e;
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-deep);
-    }
-
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.22), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.14), transparent 34%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.02) 0px,
-          rgba(255, 255, 255, 0.02) 24px,
-          rgba(2, 6, 23, 0.24) 24px,
-          rgba(2, 6, 23, 0.24) 48px
-        ),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 52%, #050d1f 100%);
-      color: var(--text-main);
-      min-height: 100vh;
+    html, body {
+      background-color: #040B1A !important;
+      background-image: radial-gradient(circle at top center, #0A1F44 0%, #081633 48%, #040B1A 100%) !important;
+      color: #FFFFFF !important;
       overflow-x: hidden;
-      line-height: 1.5;
+      min-height: 100vh;
     }
 
-    /* Painel de entrada exclusivo sem visitante */
-    .entry-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.26), transparent 45%),
-        rgba(3, 8, 20, 0.96);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    /* Padrão geométrico sutil estilo arena/festa azul escuro */
+    .bg-party-grid {
+      background-color: #040B1A;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(250, 204, 21, 0.1) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #0A1F44 0%, #081633 50%, #040B1A 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      background-position: 0 0, 18px 18px, 0 0;
     }
 
-    .entry-overlay.hidden {
-      display: none;
+    /* Cartão de vidro azul marinho profundo com alto contraste */
+    .glass-blue {
+      background: rgba(10, 25, 58, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 18px 40px -12px rgba(2, 6, 23, 0.85);
     }
 
-    .entry-card {
-      width: 100%;
-      max-width: 480px;
-      background: linear-gradient(160deg, var(--card-bg-2), var(--card-bg));
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-radius: 26px;
-      padding: 28px 22px;
-      box-shadow: var(--shadow);
-      text-align: center;
+    /* Revelação suave na rolagem */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .entry-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      color: var(--cyan-bright);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .entry-title {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .entry-sub {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-bottom: 20px;
-    }
-
-    .player-choices {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .player-choice-btn {
-      background: rgba(4, 11, 26, 0.75);
-      border: 2px solid rgba(148, 163, 184, 0.28);
-      border-radius: 18px;
-      padding: 16px 12px;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 0.98rem;
-    }
-
-    .player-choice-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
-
-    .player-choice-btn.selected {
-      background: linear-gradient(145deg, rgba(14, 165, 233, 0.28), rgba(250, 204, 21, 0.14));
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
-    }
-
-    .player-choice-btn .emoji-big {
-      font-size: 1.9rem;
-    }
-
-    .player-choice-btn small {
-      color: var(--cyan-bright);
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-
-    .room-box {
-      text-align: left;
-      margin-bottom: 18px;
-    }
-
-    .room-box label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .room-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      background: rgba(3, 8, 20, 0.85);
-      color: #ffffff;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .room-input:focus {
-      border-color: var(--gold);
-    }
-
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 14px 20px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #031024;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.4);
-      transition: transform 0.16s ease, filter 0.16s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .btn-gold {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(135deg, #eab308, var(--gold-soft));
-      color: #0b162c;
-      transition: transform 0.16s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(11, 28, 61, 0.85);
-      color: var(--text-main);
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--cyan);
-      background: rgba(15, 37, 82, 0.95);
-    }
-
-    .btn-danger-soft {
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(244, 63, 94, 0.14);
-      color: #fecdd3;
-    }
-
-    /* Confetes */
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 80;
-      overflow: hidden;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      border-radius: 3px;
-      animation: fallConfetti linear forwards;
-    }
-
-    @keyframes fallConfetti {
-      0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
-
-    /* Topo fixo */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(4, 11, 26, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-blue);
-    }
-
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .libras-pill {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
-    }
-
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--cyan-bright);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .active-identity-tag {
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      color: var(--gold-soft);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    /* Container principal */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .card {
-      background: linear-gradient(160deg, rgba(15, 37, 82, 0.92), rgba(11, 28, 61, 0.96));
-      border: 1px solid var(--border-blue);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 32px 22px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.15);
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      color: var(--gold-soft);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 5vw, 2.85rem);
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      color: var(--cyan);
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 22px;
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Seção Libras */
-    .section-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 {
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
-    .libras-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-    }
-
-    .sign-card {
-      background: rgba(4, 11, 26, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .sign-card:hover,
-    .sign-card.active {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .sign-hand {
-      font-size: 2.3rem;
-      display: inline-block;
-      margin-bottom: 8px;
-      animation: waveHand 2.6s ease-in-out infinite;
-    }
-
-    @keyframes waveHand {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(10deg) scale(1.06); }
-    }
-
-    .sign-name {
-      font-weight: 800;
-      color: var(--gold-soft);
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .sign-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .sign-banner {
-      margin-top: 16px;
-      background: rgba(2, 132, 199, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #ffffff;
-      font-size: 0.94rem;
-    }
-
-    /* 3 fotos verticais */
-    .vertical-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .moment-card {
-      background: rgba(4, 11, 26, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      border-radius: 20px;
-      overflow: hidden;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .moment-card img {
-      width: 100%;
-      max-height: 440px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .moment-body {
-      padding: 16px 18px;
-    }
-
-    .moment-hashtag {
-      display: inline-block;
-      color: var(--gold-soft);
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .moment-body p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* 7 fotos deslizando da esquerda para a direita */
-    .marquee-wrap {
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      background: rgba(4, 11, 26, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      padding: 16px 0;
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 16px;
-      width: max-content;
-      animation: slideLeftToRight 34s linear infinite;
-    }
-
-    .marquee-wrap.paused .marquee-track {
+    /* Esteira horizontal da esquerda para a direita */
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-track.paused {
       animation-play-state: paused;
     }
 
-    @keyframes slideLeftToRight {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(0%);
-      }
-    }
-
-    .gallery-item {
-      width: 220px;
-      flex-shrink: 0;
-      background: var(--card-bg);
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .gallery-caption {
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--cyan-bright);
-    }
-
-    /* Bolo interativo */
-    .cake-section {
-      text-align: center;
-    }
-
-    .cake-stage {
-      margin: 18px auto 16px;
-      max-width: 320px;
-      padding: 24px 16px;
-      border-radius: 22px;
-      background: rgba(4, 11, 26, 0.76);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      cursor: pointer;
-    }
-
-    .candle-area {
-      font-size: 2.3rem;
-      margin-bottom: 6px;
-      transition: transform 0.2s ease;
-    }
-
-    .flame {
-      display: inline-block;
-      animation: flicker 0.45s infinite alternate;
-    }
-
-    .flame.blown {
-      display: none;
-    }
-
+    /* Chama da vela animada */
     @keyframes flicker {
-      from { transform: scale(1) rotate(-3deg); }
-      to { transform: scale(1.14) rotate(4deg); }
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      33% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+      66% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 1; }
+    }
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 0.55s infinite alternate;
     }
 
-    .cake-emoji {
-      font-size: 4.4rem;
-      line-height: 1.1;
+    /* Fumaça após apagar a vela */
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.8); }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
     }
 
-    .cake-status {
-      margin-top: 10px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      font-size: 0.96rem;
+    /* Balões decorativos flutuantes */
+    .balloon-shape {
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
     }
 
-    /* Arena dos Primos: Jogo da Velha + Chat */
-    .arena-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
+    /* Scrollbar customizada para o chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
     }
-
-    .panel-box {
-      background: rgba(4, 11, 26, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .panel-header h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .sync-badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
+    .chat-scroll::-webkit-scrollbar-track {
+      background: rgba(4, 11, 26, 0.6);
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #86efac;
     }
-
-    .limits-note {
-      font-size: 0.8rem;
-      color: var(--cyan-bright);
-      margin-bottom: 12px;
-    }
-
-    .scoreboard {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .score-box {
-      background: var(--card-bg);
-      border: 1px solid rgba(125, 211, 252, 0.2);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .score-box span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .score-box strong {
-      font-size: 1.35rem;
-      color: var(--gold-soft);
-    }
-
-    .turn-bar {
-      text-align: center;
-      background: rgba(2, 132, 199, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 10px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .ttt-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 320px;
-      margin: 0 auto 14px;
-    }
-
-    .ttt-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      border: 2px solid rgba(125, 211, 252, 0.28);
-      background: var(--card-bg);
-      color: #ffffff;
-      font-size: 2rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-
-    .ttt-cell:hover:not(:disabled) {
-      transform: scale(1.03);
-      border-color: var(--gold);
-    }
-
-    .ttt-cell:disabled {
-      cursor: default;
-    }
-
-    .game-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    /* Chat */
-    .chat-messages {
-      height: 270px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(3, 8, 20, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.2);
-      margin-bottom: 12px;
-    }
-
-    .msg-bubble {
-      max-width: 86%;
-      padding: 10px 13px;
-      border-radius: 16px;
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-
-    .msg-bubble.joao {
-      align-self: flex-start;
-      background: rgba(2, 132, 199, 0.28);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #ffffff;
-    }
-
-    .msg-bubble.jose {
-      align-self: flex-end;
-      background: rgba(250, 204, 21, 0.18);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fef9c3;
-    }
-
-    .msg-sender {
-      font-size: 0.74rem;
-      font-weight: 800;
-      margin-bottom: 3px;
-      color: var(--cyan-bright);
-    }
-
-    .quick-chips {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .quick-chip {
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      background: var(--card-bg);
-      color: #ffffff;
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.55);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .quick-chip:hover {
-      border-color: var(--gold);
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chat-input {
-      flex: 1;
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      background: rgba(3, 8, 20, 0.9);
-      color: #ffffff;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .chat-input:focus {
-      border-color: var(--cyan);
-    }
-
-    /* Modal de foto ampliada */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      background: rgba(2, 6, 16, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 100%;
-      max-height: 85vh;
-      border-radius: 18px;
-      border: 2px solid rgba(125, 211, 252, 0.4);
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      background: var(--gold);
-      color: #050d1f;
-      font-size: 1.2rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 16px 38px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
     }
   </style>
 </head>
-<body>
-  <div class="confetti-layer" id="confettiLayer"></div>
+<body class="font-sans bg-party-grid text-white antialiased selection:bg-cyan-400 selection:text-royal-950">
 
-  <!-- Painel de entrada rápido sem senha (apenas José Miguel e João Augusto) -->
-  <div class="entry-overlay" id="entryOverlay">
-    <div class="entry-card">
-      <div class="entry-badge">🤟 LIBRAS &amp; 11 ANOS • ENTRADA RÁPIDA</div>
-      <h2 class="entry-title">Quem está entrando?</h2>
-      <p class="entry-sub">Sem senha! Escolha quem é você para entrar direto no jogo e no chat da homenagem.</p>
+  <!-- PAINEL DE ENTRADA RÁPIDA SEM SENHA (IDENTIFICAÇÃO ANTES DE ENTRAR) -->
+  <div id="entry-gate-modal" class="fixed inset-0 z-50 bg-[#040B1A]/95 backdrop-blur-md p-4 flex items-center justify-center overflow-y-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-8 max-w-xl w-full border-2 border-cyan-400/45 shadow-2xl my-auto">
+      <div class="text-center space-y-2 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+          <span>🤟</span>
+          <span>Entrada Rápida • Sem Senha</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Quem está entrando na homenagem de <span class="text-cyan-300">11 Anos</span>? 🎂
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Escolha sua identidade antes de entrar. Se você escolher <strong>José Miguel</strong> ou <strong>João Augusto</strong>, o jogo e o chat já assumem seu lugar automaticamente!
+        </p>
+      </div>
 
-      <div class="player-choices">
-        <button type="button" class="player-choice-btn selected" id="chooseJose" data-player="jose">
-          <span class="emoji-big">🤟</span>
-          <span>Sou José Miguel</span>
-          <small>Primo • Libras (9 anos)</small>
+      <!-- 3 Botões Diretos de Identidade -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <button
+          type="button"
+          onclick="entrarComPerfil('primo')"
+          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-amber-400/15 border-2 border-amber-400/45 hover:border-goldparty text-center transition active:scale-95 flex flex-col items-center gap-1.5"
+        >
+          <span class="text-3xl group-hover:scale-110 transition">🤟</span>
+          <span class="font-display font-bold text-base text-goldparty">Sou José Miguel</span>
+          <span class="text-[11px] text-slate-300 leading-tight">Primo • Sinais em Libras</span>
         </button>
 
-        <button type="button" class="player-choice-btn" id="chooseJoao" data-player="joao">
-          <span class="emoji-big">🎂</span>
-          <span>Sou João Augusto</span>
-          <small>Aniversariante (11 anos)</small>
+        <button
+          type="button"
+          onclick="entrarComPerfil('aniversariante')"
+          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-cyan-400/15 border-2 border-cyan-400/45 hover:border-cyan-300 text-center transition active:scale-95 flex flex-col items-center gap-1.5"
+        >
+          <span class="text-3xl group-hover:scale-110 transition">🎂</span>
+          <span class="font-display font-bold text-base text-cyan-300">Sou João Augusto</span>
+          <span class="text-[11px] text-slate-300 leading-tight">Aniversariante • 11 Anos</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="entrarComPerfil('visitante')"
+          class="group rounded-2xl p-4 bg-[#040B1A] hover:bg-blue-500/20 border-2 border-blue-400/40 hover:border-blue-300 text-center transition active:scale-95 flex flex-col items-center gap-1.5"
+        >
+          <span class="text-3xl group-hover:scale-110 transition">👀</span>
+          <span class="font-display font-bold text-base text-white">Sou Visitante</span>
+          <span class="text-[11px] text-slate-300 leading-tight">Chat &amp; Vez Livre</span>
         </button>
       </div>
 
-      <div class="room-box">
-        <label for="roomCodeInput">Código da sala dos primos</label>
-        <input type="text" id="roomCodeInput" class="room-input" value="joao11-jose9" maxlength="32" />
+      <!-- Código da Sala na Entrada -->
+      <div class="rounded-2xl bg-[#040B1A]/90 border border-blue-400/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <span class="text-slate-300 font-semibold">
+          🏠 Sala da Família (use o mesmo código nos dois celulares):
+        </span>
+        <input
+          id="entry-room-input"
+          type="text"
+          maxlength="24"
+          value="joao11-jose9"
+          oninput="sincronizarInputSala(this.value)"
+          class="w-full sm:w-36 px-3 py-1.5 rounded-xl bg-[#0A1F44] border border-cyan-400/40 text-goldparty font-bold focus:outline-none focus:border-goldparty"
+        />
       </div>
-
-      <button type="button" class="btn-primary" id="enterSiteBtn">Entrar na Homenagem 🚀</button>
     </div>
   </div>
 
-  <!-- Barra superior -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="libras-pill" aria-hidden="true">🤟</div>
+  <!-- Canvas de Confetes em Tela Cheia -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Barra Superior Flutuante com Indicador Visual em Libras -->
+  <header class="sticky top-3 z-30 px-3 sm:px-6 max-w-6xl mx-auto">
+    <nav class="glass-blue rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-xl shadow-lg animate-wiggle-hand" title="Sinal de Carinho em Libras enviado por José Miguel">
+          🤟
+        </span>
         <div>
-          <div class="brand-title">11 Anos do João Augusto</div>
-          <div class="brand-sub">Homenagem em Libras de José Miguel</div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white block leading-tight">
+            JOÃO AUGUSTO • <span class="text-goldparty">11 ANOS</span>
+          </span>
+          <span class="text-[11px] text-cyan-300 font-semibold block">
+            Homenagem de José Miguel em Libras 💙
+          </span>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <span class="active-identity-tag" id="activeIdentityTag">Perfil: José Miguel 🤟</span>
-        <button type="button" class="btn-ghost" id="switchProfileBtn">Trocar Perfil</button>
-        <a href="#arena" class="btn-gold" style="text-decoration:none;">Ir para o Jogo</a>
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <a href="#libras-guia" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🤟 Sinais em Libras</a>
+        <a href="#momentos-verticais" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">📸 Nossas Memórias</a>
+        <a href="#bolo-interativo" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🎂 Apagar Velinha</a>
+        <a href="#arena-primos" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-bold shadow-md hover:brightness-110 transition">🎮 Arena &amp; Chat</a>
       </div>
-    </div>
+
+      <button type="button" onclick="dispararConfetes(110)" class="px-3.5 py-2 rounded-full bg-goldparty text-royal-950 font-display font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
+        <span>🎉</span>
+        <span>Festa!</span>
+      </button>
+    </nav>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="card hero">
-      <div class="hero-tag">🎉 Edição Especial • 11 Anos</div>
-      <h1>Parabéns, <span>João Augusto</span>! 🎂</h1>
-      <p>
-        Uma homenagem feita com muito carinho pelo seu primo <strong>José Miguel</strong>, unindo sinais em
-        <strong>Libras</strong>, nossas fotos especiais, bolo de 11 anos e uma arena para jogarmos e conversarmos juntos.
+  <!-- HERO SECTION: Boas-vindas com Mascote Sinalizando e Balões -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 overflow-hidden">
+    <!-- Balões Flutuantes Decorativos -->
+    <div class="hidden sm:block absolute top-14 left-6 w-14 h-16 bg-gradient-to-b from-cyan-400 to-blue-700 balloon-shape opacity-85 animate-float-slow shadow-xl">
+      <div class="w-0.5 h-12 bg-cyan-200/50 mx-auto mt-16"></div>
+    </div>
+    <div class="hidden sm:block absolute top-28 right-8 w-12 h-14 bg-gradient-to-b from-amber-300 to-amber-500 balloon-shape opacity-90 animate-float-fast shadow-xl">
+      <div class="w-0.5 h-10 bg-amber-200/50 mx-auto mt-14"></div>
+    </div>
+    <div class="hidden lg:block absolute bottom-12 left-16 w-11 h-14 bg-gradient-to-b from-blue-500 to-indigo-800 balloon-shape opacity-80 animate-float-fast"></div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Texto Principal -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B1D3F] border border-cyan-400/50 text-cyan-300 text-xs sm:text-sm font-bold tracking-wide shadow">
+          <span>🤟 DE JOSÉ MIGUEL PARA JOÃO AUGUSTO</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight text-white">
+          Parabéns pelos seus
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-goldparty drop-shadow">
+            11 ANOS, JOÃO AUGUSTO! 🎂
+          </span>
+        </h1>
+
+        <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Hoje o dia é todo seu, primo! Eu, <strong class="text-cyan-300">José Miguel</strong>, preparei essa página azul especial com sinais em <strong class="text-cyan-300">Libras</strong>, nossas melhores fotos e uma arena no final pra gente jogar <strong class="text-goldparty">Jogo da Velha ao vivo</strong> e conversar!
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#bolo-interativo" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-700 text-white font-display font-bold text-base shadow-lg shadow-blue-900/70 hover:scale-105 active:scale-95 transition flex items-center gap-2">
+            <span>🕯️</span>
+            <span>Assoprar a Velinha</span>
+          </a>
+          <a href="#arena-primos" class="px-6 py-3.5 rounded-2xl glass-blue hover:bg-blue-900/80 text-cyan-200 font-display font-bold text-base transition flex items-center gap-2">
+            <span>🎮</span>
+            <span>Ir para o Jogo da Velha</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mascote Cartoon Interativo em Libras (SVG Animado) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative glass-blue rounded-3xl p-6 w-full max-w-sm text-center animate-pulse-glow">
+          <!-- Balão de Fala Visual -->
+          <div id="mascot-speech" class="mb-3 px-4 py-2.5 rounded-2xl bg-[#040B1A] border border-cyan-400/50 text-white font-display font-bold text-sm sm:text-base shadow-md relative">
+            "🤟 Feliz 11 Anos, João Augusto! Do seu primo José Miguel!"
+            <div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+          </div>
+
+          <!-- Ilustração Vetorial do Guia Azul Sinalizando -->
+          <div class="w-48 h-48 mx-auto relative flex items-center justify-center">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl" aria-label="Mascote fazendo sinal de carinho e parabéns em Libras">
+              <circle cx="110" cy="110" r="95" fill="url(#auraGrad)" opacity="0.35" />
+              <defs>
+                <radialGradient id="auraGrad">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+
+              <path d="M55 195 C55 152, 165 152, 165 195 Z" fill="url(#shirtGrad)" />
+              <text x="110" y="184" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">11</text>
+
+              <circle cx="110" cy="96" r="42" fill="#ffedd5" />
+              <path d="M68 92 C66 56, 154 56, 152 92 C146 72, 125 68, 110 72 C92 68, 75 74, 68 92 Z" fill="#1e293b" />
+              <path d="M72 78 C75 52, 145 52, 148 78 Z" fill="#0284c7" />
+              <rect x="64" y="74" width="38" height="7" rx="3.5" fill="#ffd166" />
+
+              <circle cx="95" cy="96" r="5" fill="#0f172a" />
+              <circle cx="97" cy="94" r="1.8" fill="#ffffff" />
+              <circle cx="125" cy="96" r="5" fill="#0f172a" />
+              <circle cx="127" cy="94" r="1.8" fill="#ffffff" />
+
+              <path d="M87 87 Q95 82 103 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M117 87 Q125 82 133 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+
+              <path d="M96 112 Q110 126 124 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+              <g id="mascot-hand-right" class="origin-[165px_145px] animate-wiggle-hand">
+                <rect x="152" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#fbbf24" stroke-width="2" />
+                <rect x="139" y="128" width="16" height="8" rx="4" transform="rotate(-25 139 128)" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="154" y="100" width="7" height="25" rx="3.5" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="162" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <rect x="168" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <rect x="174" y="103" width="6.5" height="23" rx="3.2" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <path d="M185 104 Q193 112 185 120" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+
+              <g class="origin-[55px_145px] animate-wiggle-hand" style="animation-delay: 0.4s;">
+                <rect x="40" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#38bdf8" stroke-width="2" />
+                <rect x="42" y="103" width="6" height="22" rx="3" fill="#ffedd5" />
+                <rect x="49" y="99" width="6" height="25" rx="3" fill="#ffedd5" />
+                <rect x="56" y="101" width="6" height="23" rx="3" fill="#ffedd5" />
+                <path d="M33 104 Q25 112 33 120" stroke="#ffd166" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Botões para o Mascote Sinalizar Frases -->
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button type="button" onclick="trocarFalaMascote('🤟 Sinal de TE ADORO em Libras! Tamo junto, João Augusto!')" class="px-3 py-2 rounded-xl bg-blue-700/80 hover:bg-blue-600 text-xs font-bold text-white transition">
+              🤟 Te Adoro, Primo
+            </button>
+            <button type="button" onclick="trocarFalaMascote('🙌 Mãos girando no ar = PARABÉNS pelos 11 anos em Libras!')" class="px-3 py-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/40 text-xs font-bold text-cyan-200 transition">
+              🙌 Parabéns!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 1: MINI DICIONÁRIO VISUAL DE LIBRAS DE JOSÉ MIGUEL PARA JOÃO AUGUSTO -->
+  <section id="libras-guia" class="py-12 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Libras • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Sinais de Aniversário em <span class="text-cyan-300">Libras</span> 🤟
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Toque em cada cartão para ver como José Miguel sinaliza com as mãos para comemorar seus 11 anos!
       </p>
-      <div class="hero-buttons">
-        <button type="button" class="btn-gold" id="heroBlowCandleBtn">🕯️ Assoprar a Velinha</button>
-        <a href="#arena" class="btn-primary" style="width:auto; text-decoration:none;">🎮 Jogar &amp; Conversar</a>
-      </div>
-    </section>
+    </div>
 
-    <!-- Sinais em Libras -->
-    <section class="card" id="librasSection">
-      <div class="section-head">
-        <div>
-          <h2>🤟 Guia Visual em Libras</h2>
-          <p>Toque em um cartão para destacar o sinal e ver o significado da nossa conexão.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card Libras 1: PARABÉNS -->
+      <div onclick="ativarCardLibras(this, '🙌 Parabéns em Libras: levante as duas mãos abertas e gire os punhos com alegria para o João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M18 42 V22 a3 3 0 0 1 6 0 v12 M24 34 V18 a3 3 0 0 1 6 0 v16 M30 34 V20 a3 3 0 0 1 6 0 v16 M36 36 V24 a3 3 0 0 1 6 0 v18 c0 8-6 12-13 12 h-4 c-5 0-9-4-9-9 v-5" fill="#fff" stroke="#0a1f44" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 16 Q8 22 12 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M48 16 Q52 22 48 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
         </div>
-      </div>
-
-      <div class="libras-grid">
-        <div class="sign-card active" data-sign-msg="Parabéns em Libras (palmas e mãos para cima): muita alegria pelos seus 11 anos, João Augusto!">
-          <div class="sign-hand">🙌</div>
-          <div class="sign-name">Parabéns!</div>
-          <div class="sign-desc">Comemoração pelos 11 anos do primo</div>
-        </div>
-
-        <div class="sign-card" data-sign-msg="Sinal de carinho e conexão: nossa amizade fala alto no olhar e no coração.">
-          <div class="sign-hand">🤟</div>
-          <div class="sign-name">Eu Te Amo / Conexão</div>
-          <div class="sign-desc">Carinho de primo para primo</div>
-        </div>
-
-        <div class="sign-card" data-sign-msg="11 anos de histórias, risadas, aventuras e parceria de verdade.">
-          <div class="sign-hand">✌️</div>
-          <div class="sign-name">11 Anos de História</div>
-          <div class="sign-desc">Novo ciclo começando com tudo</div>
-        </div>
-
-        <div class="sign-card" data-sign-msg="Bora jogar juntos na Arena dos Primos logo ali embaixo!">
-          <div class="sign-hand">🤝</div>
-          <div class="sign-name">Parceria Total</div>
-          <div class="sign-desc">Jogo da Velha e chat na mesma vibe</div>
-        </div>
+        <h3 class="font-display text-xl font-bold text-white">Parabéns!</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Aplauso visual no ar</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos abertas para cima girando os punhos bem rápido, mostrando muita felicidade!
+        </p>
       </div>
 
-      <div class="sign-banner" id="signBanner">
-        <span>🤟</span>
-        <span id="signBannerText">Parabéns em Libras (palmas e mãos para cima): muita alegria pelos seus 11 anos, João Augusto!</span>
-      </div>
-    </section>
-
-    <!-- 3 primeiras fotos descendo na vertical -->
-    <section class="card" id="topMomentsSection">
-      <div class="section-head">
-        <div>
-          <h2>💙 Momentos em Destaque</h2>
-          <p>Três lembranças especiais para abrir a homenagem em grande estilo.</p>
+      <!-- Card Libras 2: 11 ANOS -->
+      <div onclick="ativarCardLibras(this, '☝️☝️ Número 11 em Libras: levante os dois dedos indicadores lado a lado celebrando os 11 anos de João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-amber-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="18" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="14" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="34" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+          </svg>
         </div>
+        <h3 class="font-display text-xl font-bold text-goldparty">11 Anos</h3>
+        <p class="text-xs text-amber-200 font-semibold mt-0.5">Número 1 + 1 em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Dois indicadores apontando para cima mostrando que João Augusto chegou aos 11 anos!
+        </p>
       </div>
 
-      <div class="vertical-stack">
-        <article class="moment-card">
-          <img src="https://i.ibb.co/HD7NZfwQ/IMG-20261202-WA0035.jpg" alt="João Augusto comemorando 11 anos" />
-          <div class="moment-body">
-            <div class="moment-hashtag">#ParabénsJoãoAugusto 🎂🎉</div>
-            <p>
-              Ver você completando 11 anos é motivo de festa! Que nunca falte sorriso no rosto, saúde e alegria em cada passo.
+      <!-- Card Libras 3: PRIMO E AMIGO -->
+      <div onclick="ativarCardLibras(this, '🤝 Primo & Amigo em Libras: mãos unidas mostrando a parceria de José Miguel e João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-blue-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M16 34 C16 24, 30 24, 30 34 L30 42 C30 48, 16 48, 16 42 Z" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M34 26 C34 16, 48 16, 48 26 L48 34 C48 40, 34 40, 34 34 Z" fill="#93c5fd" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M24 32 L40 32" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Primo &amp; Amigo</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">José Miguel &amp; João Augusto</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos conectadas que representam nossa amizade, risadas e parceria de sempre!
+        </p>
+      </div>
+
+      <!-- Card Libras 4: CARINHO (ILY) -->
+      <div onclick="ativarCardLibras(this, '🤟 Sinal de Carinho (ILY): polegar, indicador e mindinho levantados juntos!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="22" y="30" width="22" height="22" rx="8" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="12" y="34" width="13" height="7" rx="3.5" transform="rotate(-25 12 34)" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="23" y="13" width="6.5" height="20" rx="3.2" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="15" width="6" height="18" rx="3" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="30" y="26" width="8" height="9" rx="3" fill="#dbeafe" stroke="#0a1f44" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Carinho (🤟)</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Sinal especial em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Polegar, indicador e mindinho levantados: o sinal mais especial de carinho de primo!
+        </p>
+      </div>
+    </div>
+
+    <!-- Banner dinâmico de feedback quando clica nos sinais -->
+    <div id="libras-feedback-banner" class="mt-5 glass-blue rounded-2xl px-5 py-3.5 text-center text-sm sm:text-base text-cyan-200 font-semibold border-cyan-400/45">
+      💡 Dica: Toque em qualquer cartão acima para ver o significado do sinal em Libras!
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: AS 3 FOTOS DESCENDO COM ROLAGEM SUAVE & TEXTOS DE PRIMO PARA PRIMO -->
+  <section id="momentos-verticais" class="py-14 px-4 max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-blue-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Nossa História • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        3 Momentos Que Mostram Como Você É <span class="text-goldparty">Incrível</span> ⭐
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Role para baixo e veja cada lembrança aparecer com uma mensagem especial feita pra você!
+      </p>
+    </div>
+
+    <div class="space-y-12 sm:space-y-16 relative">
+      <div class="hidden md:block absolute left-1/2 top-6 bottom-6 w-1 bg-gradient-to-b from-cyan-400 via-blue-500 to-goldparty -translate-x-1/2 rounded-full opacity-50"></div>
+
+      <!-- FOTO VERTICAL 1 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/JF51qPZS/IMG-20261202-WA0032.jpg"
+                alt="João Augusto comemorando 11 anos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Parab%C3%A9ns+Jo%C3%A3o+Augusto+%F0%9F%8E%82';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#ParabénsJoãoAugusto 🎂🎉')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #ParabénsJoãoAugusto 🎂🎉
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-cyan-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🤟</span>
+              <span>SINAL DE ORGULHO E ALEGRIA</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              11 Anos de Muita Energia e Sorrisos!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Ver você crescendo e completando <strong class="text-goldparty">11 anos</strong>, João Augusto, é motivo de muita festa! Você tem um coração gigante, um jeito único e sempre deixa todo mundo ao redor mais feliz.
             </p>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="moment-card">
-          <img src="https://i.ibb.co/6JH7rm3K/IMG-20261202-WA0033.jpg" alt="José Miguel e João Augusto juntos" />
-          <div class="moment-body">
-            <div class="moment-hashtag">#DuplaImbatível 🎉🥳</div>
-            <p>
-              Quando a gente está junto, a resenha e a parceria são garantidas. Obrigado por ser esse primo tão especial!
+      <!-- FOTO VERTICAL 2 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6 md:order-2">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/6JH7rm3K/IMG-20261202-WA0033.jpg"
+                alt="João Augusto e José Miguel sorrindo juntos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/133B82/ffffff?text=Dupla+Imbat%C3%ADvel+%F0%9F%92%99';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#DuplaImbatível 🎉🥳')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-amber-400/40 backdrop-blur text-goldparty text-xs font-bold shadow">
+                #DuplaImbatível 🎉🥳
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:order-1 md:pr-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-goldparty">
+            <div class="flex items-center gap-2 text-goldparty font-display font-bold text-sm mb-2">
+              <span>🙌</span>
+              <span>CONEXÃO DE PRIMOS</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Nossa Amizade Fala Mais Alto!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Quando a gente está junto, a diversão é garantida! Entre risadas, brincadeiras e sinais em Libras, a gente se entende no olhar. Obrigado por ser esse primo tão parceiro, João Augusto — assinado, <strong class="text-cyan-300">José Miguel</strong>!
             </p>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="moment-card">
-          <img src="https://i.ibb.co/SDk7qWTf/IMG-20261202-WA0040.jpg" alt="Aventura com peixe" />
-          <div class="moment-body">
-            <div class="moment-hashtag">#EspíritoDeAventureiro 🏆🎈</div>
-            <p>
-              Cada conquista e cada aventura mostram o tamanho da sua coragem. Que venham muitas outras vitórias nos seus 11 anos!
+      <!-- FOTO VERTICAL 3 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg"
+                alt="João Augusto com espírito de aventureiro"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Esp%C3%ADrito+de+Aventureiro+%F0%9F%8F%86';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#EspíritoDeAventureiro 🏆🎈')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #EspíritoDeAventureiro 🏆🎈
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-blue-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🏆</span>
+              <span>ESPÍRITO DE AVENTUREIRO</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Um Ano Cheio de Conquistas e Grandes Aventuras!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Desejo que seus <strong class="text-goldparty">11 anos</strong> venham com muita saúde, aventuras incríveis, jogos emocionantes e conquistas gigantes! Conte comigo em todos os momentos, primo!
             </p>
           </div>
-        </article>
-      </div>
-    </section>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    <!-- Outras 7 fotos passando da esquerda para a direita -->
-    <section class="card" id="gallerySection">
-      <div class="section-head">
+  <!-- SEÇÃO 3: GALERIA HORIZONTAL DESLIZANDO DA ESQUERDA PARA A DIREITA (AS OUTRAS 7 FOTOS SEM NUMERAÇÃO) -->
+  <section class="py-14 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+          Desfile de Memórias • Galeria dos Primos
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Nossa Galeria em Movimento ➡️
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-1">
+          Toque em qualquer foto para ampliar ou pause o movimento quando quiser!
+        </p>
+      </div>
+
+      <button type="button" id="btn-toggle-marquee" onclick="alternarEsteira()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl glass-blue hover:bg-blue-900/80 text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2 transition">
+        <span id="marquee-icon">⏸️</span>
+        <span id="marquee-text">Pausar Desfile</span>
+      </button>
+    </div>
+
+    <!-- Esteira Infinita Deslizando da Esquerda para a Direita (LTR) -->
+    <div class="marquee-wrapper relative w-full py-4">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#040B1A] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#040B1A] to-transparent z-10"></div>
+
+      <div id="marquee-track" class="marquee-track flex w-max gap-5 animate-marquee-ltr">
+        <!-- Preenchido via JS com as 7 fotos sem numeração -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: BOLO DE ANIVERSÁRIO INTERATIVO PARA JOÃO AUGUSTO -->
+  <section id="bolo-interativo" class="py-14 px-4 max-w-4xl mx-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden border-2 border-cyan-400/45">
+      <span class="px-4 py-1.5 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+        Hora do Pedido de João Augusto! ✨
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+        Faça um Pedido e Apague a Velinha de <span class="text-cyan-300">11 Anos</span>!
+      </h2>
+      <p id="cake-instruction" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+        Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!
+      </p>
+
+      <!-- Ilustração SVG Interativa do Bolo Azul de 11 Anos -->
+      <div class="my-8 flex justify-center">
+        <div onclick="apagarVela()" class="cursor-pointer group relative w-64 sm:w-72 select-none" title="Clique para apagar a vela!">
+          <svg viewBox="0 0 280 250" class="w-full h-auto drop-shadow-2xl">
+            <ellipse cx="140" cy="222" rx="118" ry="16" fill="#ffd166" />
+            <ellipse cx="140" cy="219" rx="108" ry="12" fill="#fde68a" />
+
+            <rect x="48" y="152" width="184" height="65" rx="18" fill="#1d4ed8" />
+            <rect x="48" y="152" width="184" height="18" rx="9" fill="#38bdf8" />
+            <circle cx="76" cy="188" r="5" fill="#ffd166" />
+            <circle cx="110" cy="195" r="5" fill="#7dd3fc" />
+            <circle cx="140" cy="185" r="5" fill="#ffffff" />
+            <circle cx="172" cy="195" r="5" fill="#ffd166" />
+            <circle cx="204" cy="188" r="5" fill="#7dd3fc" />
+
+            <rect x="74" y="102" width="132" height="54" rx="15" fill="#0284c7" />
+            <path d="M74 114 Q86 132 98 116 Q110 134 122 116 Q134 132 146 116 Q158 134 170 116 Q182 132 194 116 Q202 125 206 114 L206 104 Q206 98 196 98 L84 98 Q74 98 74 104 Z" fill="#e0f2fe" />
+
+            <rect x="118" y="124" width="44" height="24" rx="8" fill="#0f172a" stroke="#ffd166" stroke-width="2" />
+            <text x="140" y="141" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">11</text>
+
+            <rect x="133" y="54" width="14" height="44" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <path d="M133 65 L147 72 M133 77 L147 84 M133 89 L147 96" stroke="#2563eb" stroke-width="3.5" />
+
+            <line x1="140" y1="54" x2="140" y2="46" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+
+            <g id="candle-flame-group" class="candle-flame">
+              <ellipse cx="140" cy="31" rx="14" ry="20" fill="#f59e0b" opacity="0.35" />
+              <path d="M140 12 C151 26, 151 42, 140 46 C129 42, 129 26, 140 12 Z" fill="#fbbf24" />
+              <path d="M140 21 C146 30, 146 40, 140 43 C134 40, 134 30, 140 21 Z" fill="#fef08a" />
+            </g>
+
+            <g id="candle-smoke-group" class="hidden">
+              <circle cx="140" cy="38" r="5" fill="#cbd5e1" class="smoke-puff" />
+              <circle cx="135" cy="28" r="7" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+              <circle cx="145" cy="20" r="8" fill="#f8fafc" class="smoke-puff" style="animation-delay: 0.4s;" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Controles do Bolo -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="btn-blow-candle" onclick="apagarVela()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-royal-950 font-display font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-2">
+          <span>🌬️</span>
+          <span>Assoprar Velinha!</span>
+        </button>
+
+        <button type="button" id="btn-relight-candle" onclick="acenderVela()" class="hidden px-5 py-3.5 rounded-2xl glass-blue hover:bg-blue-700/60 text-cyan-200 font-display font-bold text-sm transition flex items-center gap-2">
+          <span>🔥</span>
+          <span>Acender de Novo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: ARENA DOS PRIMOS (JOGO DA VELHA + CHAT AO VIVO SINCRONIZADO) -->
+  <section id="arena-primos" class="py-14 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="px-4 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Interação ao Vivo • João Augusto &amp; José Miguel
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Arena dos Primos: Jogo da Velha &amp; Chat 🎮
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Sua identidade já foi definida na entrada! O placar reseta automaticamente a cada <strong>10 partidas</strong> e o chat mantém até <strong>20 mensagens</strong> para ficar sempre leve.
+      </p>
+    </div>
+
+    <!-- Barra de Perfil Ativo & Sala -->
+    <div class="glass-blue rounded-3xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span id="current-player-avatar" class="text-3xl">🎂</span>
         <div>
-          <h2>🎊 Galeria de Primos &amp; Memórias</h2>
-          <p>As outras 7 fotos desfilando da esquerda para a direita. Toque em qualquer foto para ampliar.</p>
-        </div>
-        <button type="button" class="btn-ghost" id="toggleMarqueeBtn">⏸ Pausar Desfile</button>
-      </div>
-
-      <div class="marquee-wrap" id="marqueeWrap">
-        <div class="marquee-track" id="marqueeTrack"></div>
-      </div>
-    </section>
-
-    <!-- Bolo interativo -->
-    <section class="card cake-section" id="cakeSection">
-      <div class="section-head" style="justify-content:center; text-align:center;">
-        <div>
-          <h2>🎂 Bolo de 11 Anos</h2>
-          <p>Faça seu pedido e clique na velinha ou no botão para apagar e soltar confetes!</p>
-        </div>
-      </div>
-
-      <div class="cake-stage" id="cakeStage">
-        <div class="candle-area">
-          <span>🕯️</span>
-          <span class="flame" id="candleFlame">🔥</span>
-        </div>
-        <div class="cake-emoji">🎂</div>
-        <div class="cake-status" id="cakeStatus">A velinha está acesa! Clique para assoprar ✨</div>
-      </div>
-
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button type="button" class="btn-gold" id="blowBtn">💨 Assoprar a Velinha</button>
-        <button type="button" class="btn-ghost" id="relightBtn">🔥 Acender Novamente</button>
-      </div>
-    </section>
-
-    <!-- Arena dos Primos -->
-    <section class="card" id="arena">
-      <div class="section-head">
-        <div>
-          <h2>🎮 Arena dos Primos: Jogo da Velha &amp; Chat</h2>
-          <p>Jogue e converse entre José Miguel (🤟) e João Augusto (🎂) na mesma sala.</p>
-        </div>
-      </div>
-
-      <div class="arena-grid">
-        <!-- Jogo da Velha -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <h3>Jogo da Velha</h3>
-            <span class="sync-badge" id="syncStatusBadge">● Sala Ativa</span>
-          </div>
-          <p class="limits-note">
-            Limite automático: a cada <strong>10 partidas</strong>, o placar zera sozinho para manter tudo leve.
+          <p class="text-xs text-cyan-300 font-bold uppercase">Identidade Ativa</p>
+          <p id="current-player-label" class="font-display text-base sm:text-lg font-bold text-white">
+            João Augusto (11 Anos) 🎂
           </p>
-
-          <div class="scoreboard">
-            <div class="score-box">
-              <span>🎂 João (11)</span>
-              <strong id="scoreJoao">0</strong>
-            </div>
-            <div class="score-box">
-              <span>🤝 Empates</span>
-              <strong id="scoreDraws">0</strong>
-            </div>
-            <div class="score-box">
-              <span>🤟 José (9)</span>
-              <strong id="scoreJose">0</strong>
-            </div>
-          </div>
-
-          <div class="turn-bar" id="turnBar">Vez de: 🎂 João Augusto (11 Anos)</div>
-
-          <div class="ttt-board" id="tttBoard"></div>
-
-          <div class="game-controls">
-            <button type="button" class="btn-gold" id="newRoundBtn">🔄 Nova Partida</button>
-            <button type="button" class="btn-danger-soft" id="resetScoreBtn">🧹 Zerar Placar</button>
-          </div>
-        </div>
-
-        <!-- Chat da Homenagem -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <h3>Chat da Homenagem</h3>
-            <span class="sync-badge" id="msgCountBadge">0 / 20 msgs</span>
-          </div>
-          <p class="limits-note">
-            Limite automático: mantém no máximo <strong>20 mensagens</strong>, apagando as mais antigas.
-          </p>
-
-          <div class="chat-messages" id="chatMessages"></div>
-
-          <div class="quick-chips">
-            <button type="button" class="quick-chip" data-quick="🤟 Amei a homenagem, primo!">🤟 Amei a homenagem!</button>
-            <button type="button" class="quick-chip" data-quick="🎂 Parabéns pelos 11 anos!">🎂 Parabéns 11 anos!</button>
-            <button type="button" class="quick-chip" data-quick="🎮 Bora jogar mais uma?">🎮 Bora jogar!</button>
-          </div>
-
-          <form class="chat-form" id="chatForm">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Escreva sua mensagem..." maxlength="240" />
-            <button type="submit" class="btn-primary" style="width:auto; padding:11px 16px;">Enviar 🚀</button>
-          </form>
-
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-danger-soft" id="clearChatBtn">🗑️ Limpar Conversas</button>
-          </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    Feito com carinho para <strong>João Augusto (11 anos)</strong> por <strong>José Miguel</strong> • Libras &amp; Parceria de Primos 💙
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="abrirPainelEntrada()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-xs sm:text-sm shadow hover:brightness-110 transition">
+          🔄 Trocar Perfil (José Miguel / João Augusto / Visitante)
+        </button>
+      </div>
+
+      <!-- Status da Conexão + Código da Sala -->
+      <div class="flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-full bg-[#040B1A] border border-cyan-400/35 text-xs">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="sync-status-text" class="text-cyan-200 font-semibold">Conectando sala...</span>
+        <label class="flex items-center gap-1 text-slate-300 font-bold ml-1">
+          <span>Sala:</span>
+          <input
+            id="room-code-input"
+            type="text"
+            maxlength="24"
+            value="joao11-jose9"
+            onchange="alterarSalaPrimos(this.value)"
+            title="Código da Sala dos Primos (use o mesmo nos dois celulares)"
+            class="w-28 px-2 py-0.5 rounded-full bg-[#0A1F44] border border-cyan-400/40 text-goldparty text-xs font-bold focus:outline-none focus:border-goldparty"
+          />
+        </label>
+      </div>
+    </div>
+
+    <!-- Aviso de Limite Automático / Ações do Sistema -->
+    <div id="system-notice-banner" class="hidden mb-6 glass-blue rounded-2xl px-4 py-3 border border-goldparty/50 text-xs sm:text-sm text-goldparty font-semibold text-center"></div>
+
+    <!-- Grid Principal: Jogo da Velha (Esquerda) + Chat de Aniversário (Direita) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- COLUNA 1: JOGO DA VELHA DOS PRIMOS -->
+      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+                <span>❌⭕</span>
+                <span>Jogo da Velha</span>
+              </h3>
+              <p class="text-[11px] text-cyan-300 font-semibold">
+                Partidas no ciclo: <span id="matches-played-count" class="text-goldparty font-bold">0</span>/10 (zera automático aos 10)
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="reiniciarJogoDaVelha()" class="px-3 py-1.5 rounded-xl bg-blue-600/40 hover:bg-blue-600/60 text-cyan-200 text-xs font-bold transition">
+                🔄 Nova Partida
+              </button>
+              <button type="button" onclick="zerarPlacarManual()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-goldparty text-xs font-bold transition">
+                🧹 Zerar Placar
+              </button>
+            </div>
+          </div>
+
+          <!-- Placar -->
+          <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-cyan-400/35">
+              <span class="text-xs text-cyan-300 block font-bold">🎂 João Augusto</span>
+              <span id="score-x" class="font-display text-2xl font-bold text-white">0</span>
+            </div>
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-blue-400/25">
+              <span class="text-xs text-blue-200 block font-bold">🤝 Empates</span>
+              <span id="score-draw" class="font-display text-2xl font-bold text-blue-100">0</span>
+            </div>
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-amber-400/35">
+              <span class="text-xs text-goldparty block font-bold">🤟 José Miguel</span>
+              <span id="score-o" class="font-display text-2xl font-bold text-goldparty">0</span>
+            </div>
+          </div>
+
+          <!-- Status da Vez -->
+          <div id="ttt-turn-banner" class="mb-4 py-2.5 px-4 rounded-2xl bg-[#0B1D3F] border border-cyan-400/35 text-center font-display font-bold text-sm sm:text-base text-cyan-200">
+            Vez de: 🎂 João Augusto (11 Anos)
+          </div>
+
+          <!-- Tabuleiro 3x3 -->
+          <div id="ttt-board" class="grid grid-cols-3 gap-3 max-w-xs mx-auto aspect-square">
+            <!-- 9 células geradas pelo JS -->
+          </div>
+        </div>
+
+        <!-- Modo Treino Rápido -->
+        <div class="mt-6 pt-4 border-t border-blue-400/25 flex items-center justify-between gap-2 text-xs text-slate-200">
+          <span>Testando sozinho agora?</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-cyan-300">
+            <input id="bot-mode-toggle" type="checkbox" class="rounded accent-cyan-400 w-4 h-4" />
+            <span>Jogar contra Robô Azul 🤖</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- COLUNA 2: CHAT VISUAL DE FELIZ ANIVERSÁRIO -->
+      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between min-h-[450px]">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+                <span>💬</span>
+                <span>Chat da Homenagem</span>
+              </h3>
+              <p class="text-[11px] text-cyan-300 font-semibold">
+                Mensagens na sala: <span id="chat-count-label" class="text-goldparty font-bold">1</span>/20 (apaga as mais antigas ao passar de 20)
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="limparConversasManual()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-bold transition">
+                🗑️ Limpar Conversas
+              </button>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#040B1A] border border-cyan-400/35 text-cyan-300 font-bold">
+                Ao Vivo 🤟
+              </span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 mb-3">
+            Mande sua reação, emojis e sinais! Aparece na hora para João Augusto e José Miguel.
+          </p>
+        </div>
+
+        <!-- Lista de Mensagens -->
+        <div id="chat-messages" class="chat-scroll flex-1 max-h-64 overflow-y-auto space-y-2.5 pr-1 mb-4 p-3 rounded-2xl bg-[#040B1A]/90 border border-blue-500/30">
+          <!-- Mensagens carregadas via JS / Firebase RTDB -->
+        </div>
+
+        <!-- Botões de Resposta Rápida em Libras / Emojis -->
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" onclick="enviarMensagemRapida('🤟 Amei a homenagem, José Miguel!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🤟 Amei a homenagem!
+          </button>
+          <button type="button" onclick="enviarMensagemRapida('🙌 Parabéns pelos 11 anos, João Augusto!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🙌 Parabéns 11 anos!
+          </button>
+          <button type="button" onclick="enviarMensagemRapida('🎂 O bolo estava top demais!')" class="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 text-xs font-bold text-goldparty transition">
+            🎂 Bolo top!
+          </button>
+          <button type="button" onclick="enviarMensagemRapida('🎮 Bora mais uma no Jogo da Velha!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🎮 Bora jogar!
+          </button>
+        </div>
+
+        <!-- Campo de Envio de Mensagem -->
+        <form onsubmit="enviarMensagemForm(event)" class="flex gap-2">
+          <input
+            id="chat-input"
+            type="text"
+            maxlength="160"
+            placeholder="Escreva aqui: E aí João Augusto, gostou da homenagem? 🤟"
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#040B1A] border border-blue-400/45 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-400"
+          />
+          <button type="submit" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
+            Enviar 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="py-10 px-4 text-center border-t border-blue-500/25 mt-10 bg-[#040B1A]">
+    <div class="max-w-xl mx-auto space-y-2">
+      <div class="text-3xl animate-wiggle-hand inline-block">🤟🎂💙</div>
+      <p class="font-display text-lg font-bold text-white">
+        Feliz 11 Anos, João Augusto!
+      </p>
+      <p class="text-xs sm:text-sm text-slate-300">
+        Homenagem feita com carinho pelo seu primo José Miguel em Libras &amp; Azul.
+      </p>
+    </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button type="button" class="lightbox-close" id="lightboxClose">✕</button>
-    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  <!-- MODAL DE AMPLIAÇÃO DE FOTO -->
+  <div id="photo-modal" onclick="fecharModalFoto()" class="fixed inset-0 z-50 hidden bg-royal-950/90 backdrop-blur-md p-4 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="glass-blue rounded-3xl p-3 sm:p-4 max-w-2xl w-full relative">
+      <button type="button" onclick="fecharModalFoto()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-goldparty text-royal-950 font-bold text-lg shadow-xl flex items-center justify-center hover:scale-110 transition">
+        ✕
+      </button>
+      <img id="modal-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain rounded-2xl bg-royal-900" />
+      <p id="modal-caption" class="font-display text-center text-white text-base sm:text-lg font-bold mt-3"></p>
+    </div>
   </div>
 
-  <!-- Firebase Realtime Database (opcional: cole suas chaves do Firebase para sincronizar entre celulares distantes) -->
+  <!-- SCRIPT PRINCIPAL + BANCO REALTIME DATABASE (FIREBASE) + FALLBACKS -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      onValue,
+      remove
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-    // Cole aqui os dados do seu projeto Firebase Realtime Database quando quiser ativar na nuvem:
-    const FIREBASE_CONFIG = {
+    // =========================================================================
+    // CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE (COLE AS CHAVES DO SEU PROJETO AQUI)
+    // =========================================================================
+    const FIREBASE_RTDB_CONFIG = {
       apiKey: "",
       authDomain: "",
       databaseURL: "",
@@ -1183,468 +920,923 @@
       appId: ""
     };
 
-    const hasFirebase = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
-    let db = null;
-    if (hasFirebase) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      db = getDatabase(app);
+    const LIMITE_PARTIDAS_CICLO = 10;
+    const LIMITE_MENSAGENS_CHAT = 20;
+
+    // =========================================================================
+    // 1. DADOS DAS 7 FOTOS DO CARROSSEL HORIZONTAL (ESQUERDA -> DIREITA, SEM NUMERAÇÃO)
+    // =========================================================================
+    const fotosCarrossel = [
+      {
+        url: "https://i.ibb.co/HD7NZfwQ/IMG-20261202-WA0035.jpg",
+        legenda: "#11AnosDeAlegria 🎈🎊",
+        sinal: "🎂"
+      },
+      {
+        url: "https://i.ibb.co/NnxNFjgs/IMG-20261202-WA0034.jpg",
+        legenda: "#ConexãoDePrimos 🙌💙",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWFgV43S/IMG-20261202-WA0037.jpg",
+        legenda: "#RisadasEHistórias 😄🎉",
+        sinal: "🙌"
+      },
+      {
+        url: "https://i.ibb.co/7tn3d5vy/IMG-20261202-WA0036.jpg",
+        legenda: "#SinaisQueUnem 🤟✨",
+        sinal: "🤝"
+      },
+      {
+        url: "https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg",
+        legenda: "#MomentosEspeciais 🌟🎂",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWdtWgMR/IMG-20261202-WA0038.jpg",
+        legenda: "#FestaDoPrimo 🥳🎁",
+        sinal: "👏"
+      },
+      {
+        url: "https://i.ibb.co/SDk7qWTf/IMG-20261202-WA0040.jpg",
+        legenda: "#ParabénsJoão 🎊🏆",
+        sinal: "☝️☝️"
+      }
+    ];
+
+    function montarCarrosselHorizontal() {
+      const track = document.getElementById("marquee-track");
+      if (!track) return;
+
+      const listaDuplicada = [...fotosCarrossel, ...fotosCarrossel];
+      track.innerHTML = listaDuplicada.map((item) => `
+        <div
+          onclick="abrirModalFoto('${item.url}', '${item.legenda}')"
+          class="cursor-pointer group relative w-64 sm:w-72 shrink-0 glass-blue rounded-3xl p-2.5 border border-cyan-400/35 hover:border-goldparty transition duration-300 hover:-translate-y-1"
+        >
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-royal-900">
+            <img
+              src="${item.url}"
+              alt="${item.legenda}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/0A1F44/ffffff?text=Feliz+11+Anos+%F0%9F%8E%82';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#040B1A]/90 border border-cyan-400/35 backdrop-blur flex items-center justify-center text-base shadow">
+              ${item.sinal}
+            </span>
+          </div>
+          <div class="pt-2.5 pb-1 px-2 flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">${item.legenda}</span>
+            <span class="text-xs text-cyan-300 font-semibold">Ver 🔍</span>
+          </div>
+        </div>
+      `).join("");
     }
 
-    window.__PRIMO_CLOUD__ = {
-      enabled: hasFirebase,
-      subscribe(roomId, onRemoteState) {
-        if (!db) return;
-        const roomRef = ref(db, `rooms/${roomId}`);
-        onValue(roomRef, (snap) => {
-          if (snap.exists()) {
-            onRemoteState(snap.val());
-          }
+    // =========================================================================
+    // 2. SISTEMA DE CONFETES ANIMADOS (CANVAS RESPONSIVO)
+    // =========================================================================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particulas = [];
+    const coresFesta = ["#38bdf8", "#2563eb", "#ffd166", "#ffffff", "#00d2ff", "#60a5fa"];
+
+    function redimensionarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", redimensionarCanvas);
+    redimensionarCanvas();
+
+    window.dispararConfetes = function(quantidade = 80) {
+      for (let i = 0; i < quantidade; i++) {
+        particulas.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: coresFesta[Math.floor(Math.random() * coresFesta.length)],
+          vx: -2.2 + Math.random() * 4.4,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vrot: -6 + Math.random() * 12
         });
-      },
-      pushState(roomId, stateObj) {
-        if (!db) return;
-        set(ref(db, `rooms/${roomId}`), stateObj).catch(() => {});
       }
     };
-  </script>
 
-  <script>
-    (function () {
-      const MAX_MATCHES_BEFORE_RESET = 10;
-      const MAX_CHAT_MESSAGES = 20;
+    function animarConfetes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
 
-      // 7 fotos para o carrossel horizontal (da esquerda para a direita)
-      const galleryPhotos = [
-        { src: "https://i.ibb.co/JF51qPZS/IMG-20261202-WA0032.jpg", tag: "#PresenteTop 🎁🎉" },
-        { src: "https://i.ibb.co/NnxNFjgs/IMG-20261202-WA0034.jpg", tag: "#AlegriaDePrimo 😄💙" },
-        { src: "https://i.ibb.co/VWFgV43S/IMG-20261202-WA0037.jpg", tag: "#ConexãoEmLibras 🤟✨" },
-        { src: "https://i.ibb.co/7tn3d5vy/IMG-20261202-WA0036.jpg", tag: "#FestaDe11Anos 🎂🎈" },
-        { src: "https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg", tag: "#ResenhaGarantida 😎🔥" },
-        { src: "https://i.ibb.co/VWdtWgMR/IMG-20261202-WA0038.jpg", tag: "#SóVitórias 🏆🥳" },
-        { src: "https://i.ibb.co/RGh37F8g/IMG-20261202-WA0043.jpg", tag: "#TamoJuntoSempre 💙🙌" }
-      ];
-
-      // Popula carrossel duplicado para loop contínuo
-      const marqueeTrack = document.getElementById("marqueeTrack");
-      const doubledGallery = [...galleryPhotos, ...galleryPhotos];
-      doubledGallery.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "gallery-item";
-        card.innerHTML = `
-          <img src="${item.src}" alt="${item.tag}" />
-          <div class="gallery-caption">${item.tag}</div>
-        `;
-        card.querySelector("img").addEventListener("click", () => openLightbox(item.src));
-        marqueeTrack.appendChild(card);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
       });
 
-      document.querySelectorAll(".moment-card img").forEach((img) => {
-        img.addEventListener("click", () => openLightbox(img.src));
-      });
+      particulas = particulas.filter((p) => p.y < canvas.height + 40);
+      requestAnimationFrame(animarConfetes);
+    }
 
-      // Lightbox
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const lightboxClose = document.getElementById("lightboxClose");
+    // =========================================================================
+    // 3. INTERAÇÕES DE LIBRAS, BOLO E GALERIA
+    // =========================================================================
+    window.trocarFalaMascote = function(texto) {
+      const balao = document.getElementById("mascot-speech");
+      if (balao) {
+        balao.innerHTML = `"${texto}"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+      }
+      window.dispararConfetes(35);
+    };
 
-      function openLightbox(src) {
-        lightboxImg.src = src;
-        lightbox.classList.add("open");
+    window.ativarCardLibras = function(el, mensagem) {
+      const banner = document.getElementById("libras-feedback-banner");
+      if (banner) {
+        banner.textContent = mensagem;
+        banner.classList.add("bg-blue-600/50");
+        setTimeout(() => banner.classList.remove("bg-blue-600/50"), 500);
+      }
+      window.dispararConfetes(25);
+    };
+
+    let esteiraPausada = false;
+    window.alternarEsteira = function() {
+      const track = document.getElementById("marquee-track");
+      const icon = document.getElementById("marquee-icon");
+      const text = document.getElementById("marquee-text");
+      esteiraPausada = !esteiraPausada;
+      if (esteiraPausada) {
+        track.classList.add("paused");
+        icon.textContent = "▶️";
+        text.textContent = "Continuar Desfile";
+      } else {
+        track.classList.remove("paused");
+        icon.textContent = "⏸️";
+        text.textContent = "Pausar Desfile";
+      }
+    };
+
+    window.abrirModalFoto = function(src, legenda) {
+      const modal = document.getElementById("photo-modal");
+      document.getElementById("modal-img").src = src;
+      document.getElementById("modal-caption").textContent = legenda;
+      modal.classList.remove("hidden");
+    };
+
+    window.fecharModalFoto = function() {
+      document.getElementById("photo-modal").classList.add("hidden");
+    };
+
+    window.apagarVela = function() {
+      const flame = document.getElementById("candle-flame-group");
+      const smoke = document.getElementById("candle-smoke-group");
+      const instruction = document.getElementById("cake-instruction");
+      const btnBlow = document.getElementById("btn-blow-candle");
+      const btnRelight = document.getElementById("btn-relight-candle");
+
+      if (!flame.classList.contains("hidden")) {
+        flame.classList.add("hidden");
+        smoke.classList.remove("hidden");
+        instruction.innerHTML = "🎉 <strong class='text-goldparty'>UHUUUL! Pedido feito!</strong> Feliz 11 Anos, João Augusto! 🤟🎂";
+        btnBlow.classList.add("hidden");
+        btnRelight.classList.remove("hidden");
+        window.dispararConfetes(140);
+      }
+    };
+
+    window.acenderVela = function() {
+      document.getElementById("candle-flame-group").classList.remove("hidden");
+      document.getElementById("candle-smoke-group").classList.add("hidden");
+      document.getElementById("cake-instruction").textContent = "Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!";
+      document.getElementById("btn-blow-candle").classList.remove("hidden");
+      document.getElementById("btn-relight-candle").classList.add("hidden");
+    };
+
+    function iniciarAnimacaoRolagem() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      document.querySelectorAll(".reveal-card").forEach((card) => observer.observe(card));
+    }
+
+    // =========================================================================
+    // 4. PAINEL DE ENTRADA SEM SENHA & IDENTIDADE DO JOGADOR
+    // =========================================================================
+    let perfilAtivo = "aniversariante"; // 'primo' | 'aniversariante' | 'visitante'
+    let salaAtualId = "joao11-jose9";
+
+    function atualizarVisualPerfil() {
+      const avatarEl = document.getElementById("current-player-avatar");
+      const labelEl = document.getElementById("current-player-label");
+
+      if (perfilAtivo === "primo") {
+        avatarEl.textContent = "🤟";
+        labelEl.textContent = "José Miguel (Primo • Libras)";
+      } else if (perfilAtivo === "visitante") {
+        avatarEl.textContent = "👀";
+        labelEl.textContent = "Visitante (Vez Livre / Chat)";
+      } else {
+        avatarEl.textContent = "🎂";
+        labelEl.textContent = "João Augusto (11 Anos)";
+      }
+    }
+
+    window.sincronizarInputSala = function(valor) {
+      const limpo = sanitizarSala(valor);
+      const roomInput = document.getElementById("room-code-input");
+      if (roomInput) roomInput.value = limpo;
+    };
+
+    window.abrirPainelEntrada = function() {
+      const entryInput = document.getElementById("entry-room-input");
+      if (entryInput) entryInput.value = salaAtualId;
+      document.getElementById("entry-gate-modal").classList.remove("hidden");
+    };
+
+    window.entrarComPerfil = function(role) {
+      perfilAtivo = role;
+      try {
+        localStorage.setItem("homenagem_11_perfil_v1", perfilAtivo);
+      } catch (_) {}
+
+      const entryInput = document.getElementById("entry-room-input");
+      const novaSala = sanitizarSala(entryInput ? entryInput.value : salaAtualId);
+      atualizarVisualPerfil();
+      document.getElementById("entry-gate-modal").classList.add("hidden");
+
+      if (novaSala !== salaAtualId) {
+        window.alterarSalaPrimos(novaSala);
+      }
+      renderizarTabuleiro();
+      renderizarChat();
+      window.dispararConfetes(45);
+    };
+
+    // =========================================================================
+    // 5. JOGO DA VELHA + CHAT COM LIMITES AUTOMÁTICOS (10 PARTIDAS / 20 MENSAGENS)
+    // =========================================================================
+    let estadoJogo = {
+      board: ["", "", "", "", "", "", "", "", ""],
+      turn: "X",
+      winner: null,
+      scores: { X: 0, O: 0, draw: 0 },
+      matchesInCycle: 0,
+      seq: 0,
+      lastEventId: "",
+      updatedAt: Date.now()
+    };
+
+    const mensagemBoasVindas = {
+      id: "welcome-joao-11",
+      senderRole: "primo",
+      senderName: "José Miguel 🤟",
+      text: "Feliz 11 anos, João Augusto! E aí, gostou da homenagem que fiz pra você? 🎂💙",
+      createdAt: 1700000000000
+    };
+
+    let mensagensChat = [mensagemBoasVindas];
+    const idsProcessados = new Set();
+
+    function sanitizarSala(raw) {
+      return String(raw || "joao11-jose9")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "")
+        .slice(0, 24) || "joao11-jose9";
+    }
+
+    function mostrarAvisoSistema(texto) {
+      const banner = document.getElementById("system-notice-banner");
+      if (!banner) return;
+      banner.textContent = texto;
+      banner.classList.remove("hidden");
+      clearTimeout(mostrarAvisoSistema._timer);
+      mostrarAvisoSistema._timer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 6500);
+    }
+
+    function chaveStorage(tipo, roomId) {
+      return `primos11_rtdb_v3_${roomId}_${tipo}`;
+    }
+
+    function lerJogoLocal(roomId) {
+      try {
+        const raw = localStorage.getItem(chaveStorage("game", roomId));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            board: Array.isArray(parsed.board) && parsed.board.length === 9 ? parsed.board : ["", "", "", "", "", "", "", "", ""],
+            turn: parsed.turn === "O" ? "O" : "X",
+            winner: parsed.winner || null,
+            scores: {
+              X: Number(parsed.scores?.X || 0),
+              O: Number(parsed.scores?.O || 0),
+              draw: Number(parsed.scores?.draw || 0)
+            },
+            matchesInCycle: Number(parsed.matchesInCycle || 0),
+            seq: Number(parsed.seq || 0),
+            lastEventId: String(parsed.lastEventId || ""),
+            updatedAt: Number(parsed.updatedAt || Date.now())
+          };
+        }
+      } catch (_) {}
+      return {
+        board: ["", "", "", "", "", "", "", "", ""],
+        turn: "X",
+        winner: null,
+        scores: { X: 0, O: 0, draw: 0 },
+        matchesInCycle: 0,
+        seq: 0,
+        lastEventId: "",
+        updatedAt: Date.now()
+      };
+    }
+
+    function salvarJogoLocal(roomId, gameObj) {
+      try {
+        localStorage.setItem(chaveStorage("game", roomId), JSON.stringify(gameObj));
+      } catch (_) {}
+    }
+
+    function aplicarLimiteChat(lista) {
+      const ordenadas = [...lista].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      let removidas = 0;
+      if (ordenadas.length > LIMITE_MENSAGENS_CHAT) {
+        removidas = ordenadas.length - LIMITE_MENSAGENS_CHAT;
+        ordenadas.splice(0, removidas);
+      }
+      return { mensagens: ordenadas, removidas };
+    }
+
+    function lerChatLocal(roomId) {
+      try {
+        const raw = localStorage.getItem(chaveStorage("chat", roomId));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return aplicarLimiteChat(parsed).mensagens;
+          }
+        }
+      } catch (_) {}
+      return [mensagemBoasVindas];
+    }
+
+    function salvarChatLocal(roomId, msgs) {
+      try {
+        localStorage.setItem(chaveStorage("chat", roomId), JSON.stringify(aplicarLimiteChat(msgs).mensagens));
+      } catch (_) {}
+    }
+
+    function mesclarChat(novasMsgs, exibirAvisoLimite = false) {
+      const mapa = new Map();
+      for (const m of mensagensChat) {
+        if (!m || !m.text) continue;
+        const k = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
+        mapa.set(k, m);
+      }
+      for (const m of novasMsgs) {
+        if (!m || !m.text) continue;
+        const k = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
+        if (!mapa.has(k)) mapa.set(k, m);
+      }
+      const { mensagens, removidas } = aplicarLimiteChat(Array.from(mapa.values()));
+      mensagensChat = mensagens;
+      salvarChatLocal(salaAtualId, mensagensChat);
+      if (exibirAvisoLimite && removidas > 0) {
+        mostrarAvisoSistema(`💬 Limite de ${LIMITE_MENSAGENS_CHAT} mensagens atingido: ${removidas} mensagem(ns) mais antiga(s) foram removida(s) automaticamente para manter o chat leve.`);
+      }
+    }
+
+    // BroadcastChannel entre abas do mesmo navegador
+    let bc = null;
+    function conectarBroadcastChannel(roomId) {
+      if (bc) {
+        try { bc.close(); } catch (_) {}
+      }
+      if (typeof BroadcastChannel !== "undefined") {
+        bc = new BroadcastChannel(`primos11_bc_${roomId}`);
+        bc.onmessage = (ev) => {
+          const data = ev.data;
+          if (!data || data.roomId !== salaAtualId) return;
+          if (data.eventId && idsProcessados.has(data.eventId)) return;
+          if (data.eventId) idsProcessados.add(data.eventId);
+
+          if (data.type === "GAME_SYNC" && data.payload) {
+            aceitarEstadoRemoto(data.payload);
+          } else if (data.type === "CHAT_SYNC" && Array.isArray(data.payload)) {
+            mensagensChat = aplicarLimiteChat(data.payload).mensagens;
+            salvarChatLocal(salaAtualId, mensagensChat);
+            renderizarChat();
+          }
+        };
+      }
+    }
+
+    // Conexão opcional com Firebase Realtime Database (quando o usuário preenche FIREBASE_RTDB_CONFIG)
+    let rtdb = null;
+    let rtdbGameRef = null;
+    let rtdbChatRef = null;
+    let unsubGame = null;
+    let unsubChat = null;
+    let suprimindoEchoChat = false;
+
+    function atualizarIndicadorBanco(texto, conectado) {
+      const statusEl = document.getElementById("sync-status-text");
+      const dotEl = document.getElementById("sync-dot");
+      if (statusEl) statusEl.textContent = texto;
+      if (dotEl) {
+        dotEl.className = conectado
+          ? "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"
+          : "w-2.5 h-2.5 rounded-full bg-amber-400";
+      }
+    }
+
+    function conectarFirebaseRTDB(roomId) {
+      if (typeof unsubGame === "function") {
+        try { unsubGame(); } catch (_) {}
+        unsubGame = null;
+      }
+      if (typeof unsubChat === "function") {
+        try { unsubChat(); } catch (_) {}
+        unsubChat = null;
       }
 
-      function closeLightbox() {
-        lightbox.classList.remove("open");
+      const temConfig = FIREBASE_RTDB_CONFIG.apiKey && FIREBASE_RTDB_CONFIG.databaseURL;
+      if (!temConfig) {
+        atualizarIndicadorBanco("Modo Local + Entre Abas (Pronto p/ Firebase)", false);
+        return;
       }
 
-      lightboxClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
+      try {
+        const app = initializeApp(FIREBASE_RTDB_CONFIG, `app_${roomId}`);
+        rtdb = getDatabase(app);
+        rtdbGameRef = ref(rtdb, `salas/${roomId}/jogo`);
+        rtdbChatRef = ref(rtdb, `salas/${roomId}/chat`);
+        atualizarIndicadorBanco("Firebase RTDB Conectado 🌐", true);
 
-      // Pausar / retomar carrossel
-      const marqueeWrap = document.getElementById("marqueeWrap");
-      const toggleMarqueeBtn = document.getElementById("toggleMarqueeBtn");
-      toggleMarqueeBtn.addEventListener("click", () => {
-        const paused = marqueeWrap.classList.toggle("paused");
-        toggleMarqueeBtn.textContent = paused ? "▶ Retomar Desfile" : "⏸ Pausar Desfile";
-      });
-
-      // Guia Libras
-      const signCards = document.querySelectorAll(".sign-card");
-      const signBannerText = document.getElementById("signBannerText");
-      signCards.forEach((card) => {
-        card.addEventListener("click", () => {
-          signCards.forEach((c) => c.classList.remove("active"));
-          card.classList.add("active");
-          signBannerText.textContent = card.getAttribute("data-sign-msg");
+        unsubGame = onValue(rtdbGameRef, (snap) => {
+          if (!snap.exists()) return;
+          const val = snap.val();
+          if (!val) return;
+          const remoto = {
+            board: Array.isArray(val.board) && val.board.length === 9 ? val.board : ["", "", "", "", "", "", "", "", ""],
+            turn: val.turn === "O" ? "O" : "X",
+            winner: val.winner || null,
+            scores: {
+              X: Number(val.scores?.X || 0),
+              O: Number(val.scores?.O || 0),
+              draw: Number(val.scores?.draw || 0)
+            },
+            matchesInCycle: Number(val.matchesInCycle || 0),
+            seq: Number(val.seq || 0),
+            lastEventId: String(val.lastEventId || ""),
+            updatedAt: Number(val.updatedAt || Date.now())
+          };
+          aceitarEstadoRemoto(remoto);
         });
-      });
 
-      // Confetes
-      const confettiLayer = document.getElementById("confettiLayer");
-      const confettiColors = ["#38bdf8", "#facc15", "#22c55e", "#f472b6", "#ffffff"];
+        unsubChat = onValue(rtdbChatRef, (snap) => {
+          if (suprimindoEchoChat) return;
+          if (!snap.exists()) {
+            mensagensChat = [mensagemBoasVindas];
+            salvarChatLocal(salaAtualId, mensagensChat);
+            renderizarChat();
+            return;
+          }
+          const rawObj = snap.val();
+          const lista = Object.entries(rawObj || {}).map(([key, item]) => ({
+            id: item?.id || key,
+            senderRole: item?.senderRole || "visitante",
+            senderName: item?.senderName || "Visitante 👀",
+            text: String(item?.text || ""),
+            createdAt: Number(item?.createdAt || Date.now())
+          }));
+          const { mensagens, removidas } = aplicarLimiteChat(lista);
+          mensagensChat = mensagens;
+          salvarChatLocal(salaAtualId, mensagensChat);
+          renderizarChat();
 
-      function launchConfetti(count = 42) {
-        for (let i = 0; i < count; i++) {
-          const piece = document.createElement("div");
-          piece.className = "confetti-piece";
-          piece.style.left = Math.random() * 100 + "vw";
-          piece.style.backgroundColor = confettiColors[i % confettiColors.length];
-          piece.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
-          piece.style.width = (8 + Math.random() * 7) + "px";
-          piece.style.height = (12 + Math.random() * 10) + "px";
-          confettiLayer.appendChild(piece);
-          setTimeout(() => piece.remove(), 4200);
+          // Mantém o banco limpo caso passe de 20 mensagens
+          if (removidas > 0 && rtdbChatRef) {
+            gravarListaChatNoRTDB(mensagensChat);
+          }
+        });
+      } catch (err) {
+        console.warn("Falha ao iniciar Firebase RTDB:", err);
+        atualizarIndicadorBanco("Fallback Local Ativo", false);
+      }
+    }
+
+    async function gravarListaChatNoRTDB(listaLimitada) {
+      if (!rtdbChatRef) return;
+      suprimindoEchoChat = true;
+      try {
+        const mapaObj = {};
+        listaLimitada.forEach((m, i) => {
+          const chave = String(m.id || `msg_${i}`).replace(/[.#$/[\]]/g, "_");
+          mapaObj[chave] = m;
+        });
+        await set(rtdbChatRef, mapaObj);
+      } catch (e) {
+        console.warn("Erro ao podar chat no RTDB:", e);
+      } finally {
+        setTimeout(() => { suprimindoEchoChat = false; }, 120);
+      }
+    }
+
+    function aceitarEstadoRemoto(remoto) {
+      if (remoto.lastEventId && idsProcessados.has(remoto.lastEventId)) return;
+      // Aceita se sequência for maior ou se resetou para 0 com timestamp mais recente
+      const ehMaisNovo =
+        (remoto.seq || 0) > (estadoJogo.seq || 0) ||
+        ((remoto.seq || 0) === 0 && (estadoJogo.seq || 0) > 0 && (remoto.updatedAt || 0) > (estadoJogo.updatedAt || 0));
+
+      if (!ehMaisNovo) return;
+      if (remoto.lastEventId) idsProcessados.add(remoto.lastEventId);
+
+      estadoJogo = remoto;
+      salvarJogoLocal(salaAtualId, estadoJogo);
+      renderizarTabuleiro();
+    }
+
+    async function persistirJogo(eventIdGerado) {
+      estadoJogo.seq = Number(estadoJogo.seq || 0) + 1;
+      estadoJogo.updatedAt = Date.now();
+      estadoJogo.lastEventId = eventIdGerado;
+      if (eventIdGerado) idsProcessados.add(eventIdGerado);
+
+      salvarJogoLocal(salaAtualId, estadoJogo);
+      renderizarTabuleiro();
+
+      if (bc) {
+        bc.postMessage({
+          type: "GAME_SYNC",
+          roomId: salaAtualId,
+          eventId: eventIdGerado,
+          payload: estadoJogo
+        });
+      }
+
+      if (rtdbGameRef) {
+        try {
+          await set(rtdbGameRef, estadoJogo);
+        } catch (e) {
+          console.warn("Erro ao gravar jogo no RTDB:", e);
         }
       }
+    }
 
-      // Bolo interativo
-      const candleFlame = document.getElementById("candleFlame");
-      const cakeStatus = document.getElementById("cakeStatus");
-      const cakeSection = document.getElementById("cakeSection");
+    window.alterarSalaPrimos = function(novoCodigo) {
+      const limpo = sanitizarSala(novoCodigo);
+      salaAtualId = limpo;
+      const roomInput = document.getElementById("room-code-input");
+      const entryInput = document.getElementById("entry-room-input");
+      if (roomInput) roomInput.value = salaAtualId;
+      if (entryInput) entryInput.value = salaAtualId;
 
-      function blowCandle() {
-        candleFlame.classList.add("blown");
-        cakeStatus.textContent = "Parabéns, João Augusto! Pedido feito e velinha apagada 🎉🎂";
-        launchConfetti(55);
-      }
+      estadoJogo = lerJogoLocal(salaAtualId);
+      mensagensChat = lerChatLocal(salaAtualId);
+      idsProcessados.clear();
+      if (estadoJogo.lastEventId) idsProcessados.add(estadoJogo.lastEventId);
 
-      function relightCandle() {
-        candleFlame.classList.remove("blown");
-        cakeStatus.textContent = "A velinha está acesa! Clique para assoprar ✨";
-      }
+      conectarBroadcastChannel(salaAtualId);
+      conectarFirebaseRTDB(salaAtualId);
+      renderizarTabuleiro();
+      renderizarChat();
+    };
 
-      document.getElementById("blowBtn").addEventListener("click", blowCandle);
-      document.getElementById("cakeStage").addEventListener("click", blowCandle);
-      document.getElementById("relightBtn").addEventListener("click", relightCandle);
-      document.getElementById("heroBlowCandleBtn").addEventListener("click", () => {
-        cakeSection.scrollIntoView({ behavior: "smooth" });
-        setTimeout(blowCandle, 350);
-      });
-
-      // Identidade (apenas José Miguel ou João Augusto)
-      let currentPlayer = localStorage.getItem("primo_player") === "joao" ? "joao" : "jose";
-      let roomId = sanitizeRoom(localStorage.getItem("primo_room") || "joao11-jose9");
-
-      function sanitizeRoom(val) {
-        const clean = String(val || "joao11-jose9").trim().toLowerCase().replace(/[^a-z0-9-_]/g, "");
-        return clean || "joao11-jose9";
-      }
-
-      const entryOverlay = document.getElementById("entryOverlay");
-      const chooseJose = document.getElementById("chooseJose");
-      const chooseJoao = document.getElementById("chooseJoao");
-      const roomCodeInput = document.getElementById("roomCodeInput");
-      const enterSiteBtn = document.getElementById("enterSiteBtn");
-      const switchProfileBtn = document.getElementById("switchProfileBtn");
-      const activeIdentityTag = document.getElementById("activeIdentityTag");
-
-      roomCodeInput.value = roomId;
-
-      function syncChoiceButtons() {
-        chooseJose.classList.toggle("selected", currentPlayer === "jose");
-        chooseJoao.classList.toggle("selected", currentPlayer === "joao");
-        activeIdentityTag.textContent =
-          currentPlayer === "joao" ? "Perfil: João Augusto 🎂" : "Perfil: José Miguel 🤟";
-      }
-
-      chooseJose.addEventListener("click", () => {
-        currentPlayer = "jose";
-        syncChoiceButtons();
-      });
-
-      chooseJoao.addEventListener("click", () => {
-        currentPlayer = "joao";
-        syncChoiceButtons();
-      });
-
-      enterSiteBtn.addEventListener("click", () => {
-        roomId = sanitizeRoom(roomCodeInput.value);
-        roomCodeInput.value = roomId;
-        localStorage.setItem("primo_player", currentPlayer);
-        localStorage.setItem("primo_room", roomId);
-        syncChoiceButtons();
-        entryOverlay.classList.add("hidden");
-        loadRoomState();
-        bindRealtime();
-      });
-
-      switchProfileBtn.addEventListener("click", () => {
-        syncChoiceButtons();
-        entryOverlay.classList.remove("hidden");
-      });
-
-      // Estado do jogo e chat
-      const WIN_LINES = [
+    function verificarVencedor(b) {
+      const linhas = [
         [0, 1, 2], [3, 4, 5], [6, 7, 8],
         [0, 3, 6], [1, 4, 7], [2, 5, 8],
         [0, 4, 8], [2, 4, 6]
       ];
+      for (const [a, c, d] of linhas) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      if (b.every((cell) => cell !== "")) return "DRAW";
+      return null;
+    }
 
-      function defaultState() {
-        return {
-          updatedAt: Date.now(),
-          board: Array(9).fill(null),
-          turn: "joao", // 'joao' = 🎂, 'jose' = 🤟
-          scores: { joao: 0, draws: 0, jose: 0 },
-          matchesPlayed: 0,
-          roundStatus: "",
-          messages: [
-            {
-              id: "init-1",
-              sender: "jose",
-              senderName: "José Miguel 🤟",
-              text: "Feliz 11 anos, João Augusto! Gostou da homenagem? 🎂💙"
-            }
-          ]
-        };
+    function registrarFimDePartida(resultado) {
+      estadoJogo.winner = resultado;
+      if (resultado === "X") {
+        estadoJogo.scores.X = Number(estadoJogo.scores.X || 0) + 1;
+        window.dispararConfetes(75);
+      } else if (resultado === "O") {
+        estadoJogo.scores.O = Number(estadoJogo.scores.O || 0) + 1;
+        window.dispararConfetes(75);
+      } else if (resultado === "DRAW") {
+        estadoJogo.scores.draw = Number(estadoJogo.scores.draw || 0) + 1;
       }
 
-      let state = defaultState();
-      const channel = "BroadcastChannel" in window ? new BroadcastChannel("primo_arena_channel") : null;
+      estadoJogo.matchesInCycle = Number(estadoJogo.matchesInCycle || 0) + 1;
 
-      function storageKey() {
-        return "primo_room_state_" + roomId;
+      // Limite automático de 10 partidas jogadas para manter o sistema leve
+      if (estadoJogo.matchesInCycle >= LIMITE_PARTIDAS_CICLO) {
+        estadoJogo.scores = { X: 0, O: 0, draw: 0 };
+        estadoJogo.matchesInCycle = 0;
+        mostrarAvisoSistema(`🔄 Limite de ${LIMITE_PARTIDAS_CICLO} partidas atingido! O placar foi zerado automaticamente para manter o sistema leve.`);
       }
+    }
 
-      function saveState(broadcast = true) {
-        state.updatedAt = Date.now();
-        localStorage.setItem(storageKey(), JSON.stringify(state));
-        if (broadcast && channel) {
-          channel.postMessage({ roomId, state });
-        }
-        if (window.__PRIMO_CLOUD__ && window.__PRIMO_CLOUD__.enabled) {
-          window.__PRIMO_CLOUD__.pushState(roomId, state);
-        }
-        renderArena();
-      }
+    window.jogarCelula = async function(index) {
+      if (estadoJogo.winner || estadoJogo.board[index] !== "") return;
 
-      function loadRoomState() {
-        try {
-          const raw = localStorage.getItem(storageKey());
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            state = {
-              ...defaultState(),
-              ...parsed,
-              board: Array.isArray(parsed.board) && parsed.board.length === 9 ? parsed.board : Array(9).fill(null),
-              scores: { ...defaultState().scores, ...(parsed.scores || {}) },
-              messages: Array.isArray(parsed.messages) ? parsed.messages.slice(-MAX_CHAT_MESSAGES) : defaultState().messages
-            };
-          } else {
-            state = defaultState();
-          }
-        } catch (_) {
-          state = defaultState();
-        }
-        renderArena();
-      }
+      const botAtivo = document.getElementById("bot-mode-toggle")?.checked;
 
-      function applyRemoteState(incoming) {
-        if (!incoming || !Array.isArray(incoming.board)) return;
-        if (Number(incoming.updatedAt || 0) >= Number(state.updatedAt || 0)) {
-          state = {
-            ...defaultState(),
-            ...incoming,
-            board: incoming.board.length === 9 ? incoming.board : Array(9).fill(null),
-            scores: { ...defaultState().scores, ...(incoming.scores || {}) },
-            messages: Array.isArray(incoming.messages) ? incoming.messages.slice(-MAX_CHAT_MESSAGES) : []
-          };
-          localStorage.setItem(storageKey(), JSON.stringify(state));
-          renderArena();
-        }
-      }
-
-      if (channel) {
-        channel.onmessage = (ev) => {
-          if (ev.data && ev.data.roomId === roomId) {
-            applyRemoteState(ev.data.state);
-          }
-        };
-      }
-
-      let cloudSubscribedRoom = null;
-      function bindRealtime() {
-        if (window.__PRIMO_CLOUD__ && window.__PRIMO_CLOUD__.enabled && cloudSubscribedRoom !== roomId) {
-          cloudSubscribedRoom = roomId;
-          window.__PRIMO_CLOUD__.subscribe(roomId, applyRemoteState);
-        }
-      }
-
-      // Renderização do Jogo da Velha e Chat
-      const tttBoardEl = document.getElementById("tttBoard");
-      const turnBarEl = document.getElementById("turnBar");
-      const scoreJoaoEl = document.getElementById("scoreJoao");
-      const scoreDrawsEl = document.getElementById("scoreDraws");
-      const scoreJoseEl = document.getElementById("scoreJose");
-      const chatMessagesEl = document.getElementById("chatMessages");
-      const msgCountBadge = document.getElementById("msgCountBadge");
-      const syncStatusBadge = document.getElementById("syncStatusBadge");
-
-      function checkWinner(board) {
-        for (const [a, b, c] of WIN_LINES) {
-          if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-            return board[a];
-          }
-        }
-        if (board.every((cell) => cell !== null)) return "draw";
-        return null;
-      }
-
-      function handleCellClick(index) {
-        if (state.board[index] !== null) return;
-        if (checkWinner(state.board) !== null) return;
-        if (state.turn !== currentPlayer) {
-          turnBarEl.textContent =
-            state.turn === "joao"
-              ? "Calma! Agora é a vez de 🎂 João Augusto"
-              : "Calma! Agora é a vez de 🤟 José Miguel";
+      // Se perfil for 'visitante', ele pode jogar na vez ativa quando não há bloqueio ou assumir a vez
+      if (!botAtivo && perfilAtivo !== "visitante") {
+        const simboloEsperado = perfilAtivo === "aniversariante" ? "X" : "O";
+        if (estadoJogo.turn !== simboloEsperado) {
+          const banner = document.getElementById("ttt-turn-banner");
+          banner.textContent = `⏳ Calma! Agora é a vez de ${estadoJogo.turn === "X" ? "🎂 João Augusto (11 Anos)" : "🤟 José Miguel"}!`;
           return;
         }
+      }
 
-        state.board[index] = currentPlayer;
-        const outcome = checkWinner(state.board);
+      estadoJogo.board[index] = estadoJogo.turn;
+      const res = verificarVencedor(estadoJogo.board);
+      const eventId = `move_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-        if (outcome === "joao" || outcome === "jose" || outcome === "draw") {
-          if (outcome === "joao") {
-            state.scores.joao += 1;
-            state.roundStatus = "🏆 João Augusto (11 anos) venceu a rodada!";
-            launchConfetti(30);
-          } else if (outcome === "jose") {
-            state.scores.jose += 1;
-            state.roundStatus = "🏆 José Miguel (🤟) venceu a rodada!";
-            launchConfetti(30);
+      if (res) {
+        registrarFimDePartida(res);
+        await persistirJogo(eventId);
+        return;
+      }
+
+      estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
+      await persistirJogo(eventId);
+
+      // Jogada automática do Robô Azul se ativado
+      if (botAtivo && !estadoJogo.winner) {
+        setTimeout(async () => {
+          if (estadoJogo.winner) return;
+          const vazias = estadoJogo.board
+            .map((v, i) => (v === "" ? i : null))
+            .filter((v) => v !== null);
+          if (vazias.length === 0) return;
+
+          const escolha = vazias[Math.floor(Math.random() * vazias.length)];
+          estadoJogo.board[escolha] = estadoJogo.turn;
+          const resBot = verificarVencedor(estadoJogo.board);
+          const botEventId = `bot_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+          if (resBot) {
+            registrarFimDePartida(resBot);
           } else {
-            state.scores.draws += 1;
-            state.roundStatus = "🤝 Deu empate! Clique em Nova Partida para jogar de novo.";
+            estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
           }
+          await persistirJogo(botEventId);
+        }, 420);
+      }
+    };
 
-          state.matchesPlayed += 1;
-          if (state.matchesPlayed >= MAX_MATCHES_BEFORE_RESET) {
-            state.scores = { joao: 0, draws: 0, jose: 0 };
-            state.matchesPlayed = 0;
-            state.roundStatus += " • Limite de 10 partidas atingido: placar zerado!";
-          }
-        } else {
-          state.turn = currentPlayer === "joao" ? "jose" : "joao";
-          state.roundStatus = "";
-        }
+    window.reiniciarJogoDaVelha = async function() {
+      estadoJogo.board = ["", "", "", "", "", "", "", "", ""];
+      estadoJogo.turn = "X";
+      estadoJogo.winner = null;
+      const eventId = `restart_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      await persistirJogo(eventId);
+    };
 
-        saveState(true);
+    window.zerarPlacarManual = async function() {
+      estadoJogo.board = ["", "", "", "", "", "", "", "", ""];
+      estadoJogo.turn = "X";
+      estadoJogo.winner = null;
+      estadoJogo.scores = { X: 0, O: 0, draw: 0 };
+      estadoJogo.matchesInCycle = 0;
+      const eventId = `reset_score_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      await persistirJogo(eventId);
+      mostrarAvisoSistema("🧹 Placar zerado manualmente! Nova contagem de partidas iniciada.");
+    };
+
+    function renderizarTabuleiro() {
+      const boardEl = document.getElementById("ttt-board");
+      const banner = document.getElementById("ttt-turn-banner");
+      const matchesEl = document.getElementById("matches-played-count");
+      if (!boardEl) return;
+
+      document.getElementById("score-x").textContent = estadoJogo.scores.X;
+      document.getElementById("score-o").textContent = estadoJogo.scores.O;
+      document.getElementById("score-draw").textContent = estadoJogo.scores.draw;
+      if (matchesEl) matchesEl.textContent = String(estadoJogo.matchesInCycle || 0);
+
+      if (estadoJogo.winner === "X") {
+        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>João Augusto (11 Anos) 🎂</span>!";
+      } else if (estadoJogo.winner === "O") {
+        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>José Miguel 🤟</span>!";
+      } else if (estadoJogo.winner === "DRAW") {
+        banner.textContent = "🤝 Deu Empate! Primos igualmente craques!";
+      } else {
+        banner.textContent =
+          estadoJogo.turn === "X"
+            ? "Vez de: 🎂 João Augusto (11 Anos)"
+            : "Vez de: 🤟 José Miguel";
       }
 
-      function startNewRound() {
-        state.board = Array(9).fill(null);
-        state.turn = state.turn === "joao" ? "jose" : "joao";
-        state.roundStatus = "";
-        saveState(true);
-      }
-
-      function resetScores() {
-        state.scores = { joao: 0, draws: 0, jose: 0 };
-        state.matchesPlayed = 0;
-        state.board = Array(9).fill(null);
-        state.turn = "joao";
-        state.roundStatus = "Placar zerado! Nova série começando.";
-        saveState(true);
-      }
-
-      document.getElementById("newRoundBtn").addEventListener("click", startNewRound);
-      document.getElementById("resetScoreBtn").addEventListener("click", resetScores);
-
-      function sendChatMessage(text) {
-        const clean = String(text || "").trim();
-        if (!clean) return;
-
-        const senderName = currentPlayer === "joao" ? "João Augusto 🎂" : "José Miguel 🤟";
-        state.messages.push({
-          id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          sender: currentPlayer,
-          senderName,
-          text: clean
-        });
-
-        if (state.messages.length > MAX_CHAT_MESSAGES) {
-          state.messages = state.messages.slice(-MAX_CHAT_MESSAGES);
-        }
-
-        saveState(true);
-      }
-
-      document.getElementById("chatForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("chatInput");
-        sendChatMessage(input.value);
-        input.value = "";
-      });
-
-      document.querySelectorAll(".quick-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          sendChatMessage(chip.getAttribute("data-quick"));
-        });
-      });
-
-      document.getElementById("clearChatBtn").addEventListener("click", () => {
-        state.messages = [];
-        saveState(true);
-      });
-
-      function renderArena() {
-        scoreJoaoEl.textContent = state.scores.joao;
-        scoreDrawsEl.textContent = state.scores.draws;
-        scoreJoseEl.textContent = state.scores.jose;
-
-        const outcome = checkWinner(state.board);
-        if (state.roundStatus) {
-          turnBarEl.textContent = state.roundStatus;
-        } else if (outcome === null) {
-          const turnLabel = state.turn === "joao" ? "🎂 João Augusto (11 Anos)" : "🤟 José Miguel (9 Anos)";
-          const youTag = state.turn === currentPlayer ? " (Sua vez!)" : "";
-          turnBarEl.textContent = `Vez de: ${turnLabel}${youTag}`;
-        }
-
-        tttBoardEl.innerHTML = "";
-        state.board.forEach((cell, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ttt-cell";
-          btn.textContent = cell === "joao" ? "🎂" : cell === "jose" ? "🤟" : "";
-          btn.disabled = cell !== null || outcome !== null;
-          btn.addEventListener("click", () => handleCellClick(idx));
-          tttBoardEl.appendChild(btn);
-        });
-
-        chatMessagesEl.innerHTML = "";
-        state.messages.forEach((m) => {
-          const bubble = document.createElement("div");
-          bubble.className = "msg-bubble " + (m.sender === "joao" ? "joao" : "jose");
-          bubble.innerHTML = `
-            <div class="msg-sender">${escapeHtml(m.senderName)}</div>
-            <div>${escapeHtml(m.text)}</div>
+      boardEl.innerHTML = estadoJogo.board
+        .map((cell, idx) => {
+          const icone = cell === "X" ? "🎂" : cell === "O" ? "🤟" : "";
+          const bgClasse =
+            cell === "X"
+              ? "bg-cyan-500/25 border-cyan-400"
+              : cell === "O"
+              ? "bg-amber-400/25 border-goldparty"
+              : "bg-[#040B1A]/90 border-blue-400/35 hover:bg-blue-900/70";
+          return `
+            <button
+              type="button"
+              onclick="jogarCelula(${idx})"
+              class="rounded-2xl border-2 ${bgClasse} flex items-center justify-center text-3xl sm:text-4xl font-bold shadow-inner transition active:scale-90 aspect-square"
+              aria-label="Casa ${idx + 1}"
+            >
+              ${icone}
+            </button>
           `;
-          chatMessagesEl.appendChild(bubble);
+        })
+        .join("");
+    }
+
+    // Chat com limite automático de 20 mensagens e botão de limpar conversas
+    function obterNomeRemetenteAtivo() {
+      if (perfilAtivo === "primo") return "José Miguel 🤟";
+      if (perfilAtivo === "visitante") return "Visitante 👀";
+      return "João Augusto (11 Anos) 🎂";
+    }
+
+    async function publicarMensagemChat(texto) {
+      const limpo = texto.trim();
+      if (!limpo) return;
+
+      const agora = Date.now();
+      const eventId = `chat_${agora}_${Math.random().toString(36).slice(2, 7)}`;
+      idsProcessados.add(eventId);
+
+      const novaMsg = {
+        id: eventId,
+        senderRole: perfilAtivo,
+        senderName: obterNomeRemetenteAtivo(),
+        text: limpo,
+        createdAt: agora
+      };
+
+      mesclarChat([novaMsg], true);
+      renderizarChat();
+
+      if (bc) {
+        bc.postMessage({
+          type: "CHAT_SYNC",
+          roomId: salaAtualId,
+          eventId,
+          payload: mensagensChat
         });
-        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
-
-        msgCountBadge.textContent = `${state.messages.length} / ${MAX_CHAT_MESSAGES} msgs`;
-        syncStatusBadge.textContent =
-          window.__PRIMO_CLOUD__ && window.__PRIMO_CLOUD__.enabled
-            ? `● Nuvem (${roomId})`
-            : `● Local/Abas (${roomId})`;
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      if (rtdbChatRef) {
+        try {
+          suprimindoEchoChat = true;
+          await push(rtdbChatRef, novaMsg);
+          if (mensagensChat.length >= LIMITE_MENSAGENS_CHAT) {
+            await gravarListaChatNoRTDB(mensagensChat);
+          }
+        } catch (e) {
+          console.warn("Erro ao enviar mensagem no RTDB:", e);
+        } finally {
+          setTimeout(() => { suprimindoEchoChat = false; }, 120);
+        }
+      }
+    }
+
+    window.limparConversasManual = async function() {
+      const eventId = `clear_chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      idsProcessados.add(eventId);
+      mensagensChat = [mensagemBoasVindas];
+      salvarChatLocal(salaAtualId, mensagensChat);
+      renderizarChat();
+      mostrarAvisoSistema("🗑️ Conversas limpas! O chat está pronto para novos testes.");
+
+      if (bc) {
+        bc.postMessage({
+          type: "CHAT_SYNC",
+          roomId: salaAtualId,
+          eventId,
+          payload: mensagensChat
+        });
       }
 
-      syncChoiceButtons();
-      loadRoomState();
-      bindRealtime();
-    })();
+      if (rtdbChatRef) {
+        try {
+          suprimindoEchoChat = true;
+          await remove(rtdbChatRef);
+          await gravarListaChatNoRTDB(mensagensChat);
+        } catch (e) {
+          console.warn("Erro ao limpar chat no RTDB:", e);
+        } finally {
+          setTimeout(() => { suprimindoEchoChat = false; }, 120);
+        }
+      }
+    };
+
+    window.enviarMensagemForm = function(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      if (!input.value.trim()) return;
+      publicarMensagemChat(input.value);
+      input.value = "";
+    };
+
+    window.enviarMensagemRapida = function(texto) {
+      publicarMensagemChat(texto);
+      window.dispararConfetes(25);
+    };
+
+    function renderizarChat() {
+      const container = document.getElementById("chat-messages");
+      const countEl = document.getElementById("chat-count-label");
+      if (!container) return;
+
+      if (countEl) {
+        countEl.textContent = String(mensagensChat.length);
+      }
+
+      container.innerHTML = mensagensChat
+        .map((m) => {
+          const souEu = m.senderRole === perfilAtivo;
+          const corNome =
+            m.senderRole === "aniversariante"
+              ? "text-cyan-300"
+              : m.senderRole === "primo"
+              ? "text-goldparty"
+              : "text-sky-200";
+          return `
+            <div class="flex flex-col ${souEu ? "items-end" : "items-start"}">
+              <span class="text-[11px] font-bold ${corNome} mb-0.5 px-1">
+                ${escapeHTML(m.senderName)}
+              </span>
+              <div class="max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-snug ${
+                souEu
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-br-sm"
+                  : "bg-blue-900/80 text-blue-50 border border-blue-400/25 rounded-bl-sm"
+              }">
+                ${escapeHTML(m.text)}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 6. INICIALIZAÇÃO AO CARREGAR A PÁGINA
+    // =========================================================================
+    window.addEventListener("load", () => {
+      try {
+        const salvoPerfil = localStorage.getItem("homenagem_11_perfil_v1");
+        if (salvoPerfil === "primo" || salvoPerfil === "aniversariante" || salvoPerfil === "visitante") {
+          perfilAtivo = salvoPerfil;
+        }
+      } catch (_) {}
+
+      atualizarVisualPerfil();
+      montarCarrosselHorizontal();
+      iniciarAnimacaoRolagem();
+      animarConfetes();
+      window.dispararConfetes(75);
+
+      estadoJogo = lerJogoLocal(salaAtualId);
+      mensagensChat = lerChatLocal(salaAtualId);
+      if (estadoJogo.lastEventId) idsProcessados.add(estadoJogo.lastEventId);
+
+      conectarBroadcastChannel(salaAtualId);
+      conectarFirebaseRTDB(salaAtualId);
+      renderizarTabuleiro();
+      renderizarChat();
+    });
   </script>
 </body>
 </html>
