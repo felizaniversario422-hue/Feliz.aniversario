@@ -691,9 +691,21 @@ html
       </div>
 
       <!-- Status da Conexão -->
-      <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#040B1A] border border-cyan-400/35 text-xs">
+      <div class="flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-full bg-[#040B1A] border border-cyan-400/35 text-xs">
         <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span id="sync-status-text" class="text-cyan-200 font-semibold">Sala dos Primos Online</span>
+        <span id="sync-status-text" class="text-cyan-200 font-semibold">Conectando sala...</span>
+        <label class="flex items-center gap-1 text-slate-300 font-bold ml-1">
+          <span>Sala:</span>
+          <input
+            id="room-code-input"
+            type="text"
+            maxlength="24"
+            value="joao11-jose9"
+            onchange="alterarSalaPrimos(this.value)"
+            title="Código da Sala dos Primos (use o mesmo nos dois celulares)"
+            class="w-28 px-2 py-0.5 rounded-full bg-[#0A1F44] border border-cyan-400/40 text-goldparty text-xs font-bold focus:outline-none focus:border-goldparty"
+          />
+        </label>
       </div>
     </div>
 
@@ -1051,42 +1063,210 @@ html
     // 4. ARENA DOS PRIMOS: JOGO DA VELHA + CHAT SINCRONIZADO EM TEMPO REAL
     // =========================================================================
     let jogadorAtualRole = "aniversariante"; // 'aniversariante' (X = 🎂) ou 'primo' (O = 🤟)
+    let salaAtualId = "joao11-jose9";
     let estadoJogo = {
       board: ["", "", "", "", "", "", "", "", ""],
       turn: "X",
       winner: null,
-      scores: { X: 0, O: 0, draw: 0 }
+      scores: { X: 0, O: 0, draw: 0 },
+      updatedAt: 0
     };
 
-    let mensagensChat = [
-      {
-        senderRole: "primo",
-        senderName: "José Miguel 🤟",
-        text: "Feliz 11 anos, João Augusto! E aí, gostou da homenagem que fiz pra você? 🎂💙",
-        createdAt: Date.now() - 5000
-      }
-    ];
+    const mensagemBoasVindas = {
+      id: "welcome-joao-11",
+      senderRole: "primo",
+      senderName: "José Miguel 🤟",
+      text: "Feliz 11 anos, João Augusto! E aí, gostou da homenagem que fiz pra você? 🎂💙",
+      createdAt: 1700000000000
+    };
 
-    // Canal entre abas no mesmo navegador + Firestore para dispositivos diferentes
-    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("arena_primos_11_anos") : null;
-    if (bc) {
-      bc.onmessage = (event) => {
-        if (event.data?.type === "TTT_UPDATE") {
-          estadoJogo = event.data.payload;
-          renderizarTabuleiro();
-        } else if (event.data?.type === "CHAT_NEW") {
-          mensagensChat.push(event.data.payload);
-          renderizarChat();
-        }
-      };
+    let mensagensChat = [mensagemBoasVindas];
+
+    // Canal entre abas no mesmo navegador + armazenamento local de fallback
+    let bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(`arena_primos_${salaAtualId}`) : null;
+
+    function configurarCanalAbas(roomId) {
+      if (bc) {
+        try { bc.close(); } catch (_) {}
+      }
+      bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(`arena_primos_${roomId}`) : null;
+      if (bc) {
+        bc.onmessage = (event) => {
+          if (event.data?.roomId !== salaAtualId) return;
+          if (event.data?.type === "TTT_UPDATE" && event.data.payload) {
+            if ((event.data.payload.updatedAt || 0) >= (estadoJogo.updatedAt || 0)) {
+              estadoJogo = event.data.payload;
+              renderizarTabuleiro();
+            }
+          } else if (event.data?.type === "CHAT_NEW" && event.data.payload) {
+            mesclarMensagens([event.data.payload]);
+            renderizarChat();
+          }
+        };
+      }
     }
 
-    // Configuração Firebase (se disponível no ambiente)
+    function chaveStorageLocal(tipo, roomId) {
+      return `arena_primos_v2_${roomId}_${tipo}`;
+    }
+
+    function lerEstadoLocal(roomId) {
+      try {
+        const raw = localStorage.getItem(chaveStorageLocal("game", roomId));
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return null;
+    }
+
+    function salvarEstadoLocal(roomId, gameObj) {
+      try {
+        localStorage.setItem(chaveStorageLocal("game", roomId), JSON.stringify(gameObj));
+      } catch (_) {}
+    }
+
+    function lerChatLocal(roomId) {
+      try {
+        const raw = localStorage.getItem(chaveStorageLocal("chat", roomId));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return [mensagemBoasVindas];
+    }
+
+    function salvarChatLocal(roomId, msgs) {
+      try {
+        localStorage.setItem(chaveStorageLocal("chat", roomId), JSON.stringify(msgs.slice(-60)));
+      } catch (_) {}
+    }
+
+    function mesclarMensagens(novasMsgs) {
+      const mapa = new Map();
+      for (const m of mensagensChat) {
+        const chave = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
+        mapa.set(chave, m);
+      }
+      for (const m of novasMsgs) {
+        if (!m || !m.text) continue;
+        const chave = m.id || `${m.createdAt}_${m.senderRole}_${m.text}`;
+        if (!mapa.has(chave)) {
+          mapa.set(chave, m);
+        }
+      }
+      mensagensChat = Array.from(mapa.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      salvarChatLocal(salaAtualId, mensagensChat);
+    }
+
+    function atualizarStatusSync(texto, onlineReal = true) {
+      const statusEl = document.getElementById("sync-status-text");
+      const dotEl = document.getElementById("sync-dot");
+      if (statusEl) statusEl.textContent = texto;
+      if (dotEl) {
+        dotEl.className = onlineReal
+          ? "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"
+          : "w-2.5 h-2.5 rounded-full bg-amber-400";
+      }
+    }
+
+    // Serviço de sincronização compartilhada via nuvem pública gratuita (ntfy.sh) sem exigir configuração manual
+    const NTFY_BASE = "https://ntfy.sh";
+    let pollTimer = null;
+    let pollingAtivo = false;
+    const vistoIdsNuvem = new Set();
+
+    function nomeTopicoSala(roomId) {
+      const limpo = String(roomId || "joao11-jose9")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "")
+        .slice(0, 28) || "joao11-jose9";
+      return `primos11-${limpo}`;
+    }
+
+    async function publicarEventoNuvem(evento) {
+      const eventoComMeta = {
+        ...evento,
+        roomId: salaAtualId,
+        eventId: evento.eventId || `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+      };
+      vistoIdsNuvem.add(eventoComMeta.eventId);
+
+      try {
+        const resp = await fetch(`${NTFY_BASE}/${nomeTopicoSala(salaAtualId)}`, {
+          method: "POST",
+          body: JSON.stringify(eventoComMeta)
+        });
+        if (resp.ok) {
+          atualizarStatusSync("Ao Vivo Entre Celulares 🌐", true);
+        }
+      } catch (_) {
+        atualizarStatusSync("Modo Local / Offline", false);
+      }
+    }
+
+    function aplicarEventoRecebido(evento) {
+      if (!evento || evento.roomId !== salaAtualId) return;
+      if (evento.eventId && vistoIdsNuvem.has(evento.eventId)) return;
+      if (evento.eventId) vistoIdsNuvem.add(evento.eventId);
+
+      if (evento.type === "TTT_UPDATE" && evento.payload) {
+        if ((evento.payload.updatedAt || 0) >= (estadoJogo.updatedAt || 0)) {
+          estadoJogo = evento.payload;
+          salvarEstadoLocal(salaAtualId, estadoJogo);
+          renderizarTabuleiro();
+        }
+      } else if (evento.type === "CHAT_NEW" && evento.payload) {
+        mesclarMensagens([evento.payload]);
+        renderizarChat();
+      }
+    }
+
+    async function buscarEventosNuvem() {
+      if (pollingAtivo) return;
+      pollingAtivo = true;
+      try {
+        const url = `${NTFY_BASE}/${nomeTopicoSala(salaAtualId)}/json?poll=1&since=5m`;
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const texto = await resp.text();
+        const linhas = texto.trim().split("\n").filter(Boolean);
+        for (const linha of linhas) {
+          try {
+            const envelope = JSON.parse(linha);
+            if (envelope.event === "message" && envelope.message) {
+              const payloadEvento = JSON.parse(envelope.message);
+              aplicarEventoRecebido(payloadEvento);
+            }
+          } catch (_) {}
+        }
+        atualizarStatusSync("Ao Vivo Entre Celulares 🌐", true);
+      } catch (_) {
+        atualizarStatusSync("Sincronização Local Ativa", false);
+      } finally {
+        pollingAtivo = false;
+      }
+    }
+
+    function iniciarLoopSincronizacao() {
+      if (pollTimer) clearInterval(pollTimer);
+      buscarEventosNuvem();
+      pollTimer = setInterval(buscarEventosNuvem, 1800);
+    }
+
+    // Configuração Firebase opcional (se injetada pelo ambiente)
     let db = null;
     let user = null;
     const appId = typeof __app_id !== "undefined" ? __app_id : "aniversario-11-anos-primos";
 
     async function inicializarSyncNuvem() {
+      configurarCanalAbas(salaAtualId);
+      const salvoLocal = lerEstadoLocal(salaAtualId);
+      if (salvoLocal) estadoJogo = salvoLocal;
+      mensagensChat = lerChatLocal(salaAtualId);
+      renderizarTabuleiro();
+      renderizarChat();
+      iniciarLoopSincronizacao();
+
       try {
         if (typeof __firebase_config === "undefined") return;
         const firebaseConfig = JSON.parse(__firebase_config);
@@ -1105,26 +1285,31 @@ html
         if (!user) return;
 
         // Escuta ao vivo do Jogo da Velha
-        const gameDocRef = doc(db, "artifacts", appId, "public", "data", "arena_primos", "jogo_da_velha");
+        const gameDocRef = doc(db, "artifacts", appId, "public", "data", `arena_primos_${salaAtualId}`, "jogo_da_velha");
         onSnapshot(
           gameDocRef,
           (snap) => {
             if (snap.exists()) {
               const data = snap.data();
-              estadoJogo = {
+              const recebido = {
                 board: JSON.parse(data.board || '["","","","","","","","",""]'),
                 turn: data.turn || "X",
                 winner: data.winner || null,
-                scores: data.scores || { X: 0, O: 0, draw: 0 }
+                scores: data.scores || { X: 0, O: 0, draw: 0 },
+                updatedAt: data.updatedAt || Date.now()
               };
-              renderizarTabuleiro();
+              if ((recebido.updatedAt || 0) >= (estadoJogo.updatedAt || 0)) {
+                estadoJogo = recebido;
+                salvarEstadoLocal(salaAtualId, estadoJogo);
+                renderizarTabuleiro();
+              }
             }
           },
           (err) => console.warn("Sync jogo:", err)
         );
 
         // Escuta ao vivo do Chat
-        const chatColRef = collection(db, "artifacts", appId, "public", "data", "arena_chat");
+        const chatColRef = collection(db, "artifacts", appId, "public", "data", `arena_chat_${salaAtualId}`);
         onSnapshot(
           chatColRef,
           (snapshot) => {
@@ -1132,32 +1317,60 @@ html
             snapshot.forEach((docItem) => {
               lista.push({ id: docItem.id, ...docItem.data() });
             });
-            lista.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             if (lista.length > 0) {
-              mensagensChat = lista;
+              mesclarMensagens(lista);
               renderizarChat();
             }
           },
           (err) => console.warn("Sync chat:", err)
         );
       } catch (e) {
-        console.warn("Modo local ativo:", e);
+        console.warn("Modo nuvem compartilhada ativo:", e);
       }
     }
 
-    async function salvarEstadoJogo() {
+    window.alterarSalaPrimos = function(novoCodigo) {
+      const limpo = String(novoCodigo || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "")
+        .slice(0, 24) || "joao11-jose9";
+      salaAtualId = limpo;
+      const input = document.getElementById("room-code-input");
+      if (input) input.value = salaAtualId;
+
+      configurarCanalAbas(salaAtualId);
+      estadoJogo = lerEstadoLocal(salaAtualId) || {
+        board: ["", "", "", "", "", "", "", "", ""],
+        turn: "X",
+        winner: null,
+        scores: { X: 0, O: 0, draw: 0 },
+        updatedAt: Date.now()
+      };
+      mensagensChat = lerChatLocal(salaAtualId);
+      vistoIdsNuvem.clear();
       renderizarTabuleiro();
-      if (bc) bc.postMessage({ type: "TTT_UPDATE", payload: estadoJogo });
+      renderizarChat();
+      iniciarLoopSincronizacao();
+    };
+
+    async function salvarEstadoJogo() {
+      estadoJogo.updatedAt = Date.now();
+      salvarEstadoLocal(salaAtualId, estadoJogo);
+      renderizarTabuleiro();
+
+      if (bc) bc.postMessage({ type: "TTT_UPDATE", roomId: salaAtualId, payload: estadoJogo });
+      await publicarEventoNuvem({ type: "TTT_UPDATE", payload: estadoJogo });
 
       if (db && user) {
         try {
-          const gameDocRef = doc(db, "artifacts", appId, "public", "data", "arena_primos", "jogo_da_velha");
+          const gameDocRef = doc(db, "artifacts", appId, "public", "data", `arena_primos_${salaAtualId}`, "jogo_da_velha");
           await setDoc(gameDocRef, {
             board: JSON.stringify(estadoJogo.board),
             turn: estadoJogo.turn,
             winner: estadoJogo.winner,
             scores: estadoJogo.scores,
-            updatedAt: Date.now()
+            updatedAt: estadoJogo.updatedAt
           });
         } catch (e) {
           console.warn("Erro ao salvar jogada:", e);
@@ -1309,21 +1522,24 @@ html
       const limpo = texto.trim();
       if (!limpo) return;
 
+      const agora = Date.now();
       const novaMsg = {
+        id: `msg_${agora}_${Math.random().toString(36).slice(2, 7)}`,
         senderRole: jogadorAtualRole,
         senderName: jogadorAtualRole === "aniversariante" ? "João Augusto (11 Anos) 🎂" : "José Miguel 🤟",
         text: limpo,
-        createdAt: Date.now()
+        createdAt: agora
       };
 
-      mensagensChat.push(novaMsg);
+      mesclarMensagens([novaMsg]);
       renderizarChat();
 
-      if (bc) bc.postMessage({ type: "CHAT_NEW", payload: novaMsg });
+      if (bc) bc.postMessage({ type: "CHAT_NEW", roomId: salaAtualId, payload: novaMsg });
+      await publicarEventoNuvem({ type: "CHAT_NEW", payload: novaMsg });
 
       if (db && user) {
         try {
-          const chatColRef = collection(db, "artifacts", appId, "public", "data", "arena_chat");
+          const chatColRef = collection(db, "artifacts", appId, "public", "data", `arena_chat_${salaAtualId}`);
           await addDoc(chatColRef, novaMsg);
         } catch (e) {
           console.warn("Erro ao enviar mensagem:", e);
@@ -1387,8 +1603,6 @@ html
     window.addEventListener("load", () => {
       montarCarrosselHorizontal();
       iniciarAnimacaoRolagem();
-      renderizarTabuleiro();
-      renderizarChat();
       animarConfetes();
       window.dispararConfetes(90);
       inicializarSyncNuvem();
